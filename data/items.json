@@ -1,0 +1,101 @@
+{
+  "tool_hoe": { "name": "锄头", "type": "tool", "buy_price": 0, "sell_price": 0 },
+  "tool_watering_can": { "name": "水壶", "type": "tool", "buy_price": 0, "sell_price": 0 },
+  "tool_scythe": { "name": "镰刀", "type": "tool", "buy_price": 0, "sell_price": 0 },
+  "tool_axe": { "name": "斧头", "type": "tool", "buy_price": 0, "sell_price": 0 },
+  "tool_pickaxe": { "name": "镐子", "type": "tool", "buy_price": 0, "sell_price": 0 },
+  "purification_salt": { "name": "净化盐", "type": "material", "buy_price": 25, "sell_price": 10 },
+  "fiber": { "name": "杂草纤维", "type": "material", "buy_price": 5, "sell_price": 2 },
+  "wood": { "name": "木材", "type": "material", "buy_price": 10, "sell_price": 4 },
+  "stone": { "name": "石材", "type": "material", "buy_price": 10, "sell_price": 4 },
+  "ore_iron": { "name": "铁矿石", "type": "material", "buy_price": 30, "sell_price": 15 },
+  "ore_shadow": { "name": "暗影矿", "type": "material", "buy_price": 80, "sell_price": 40 },
+  "ore_frost": { "name": "霜骨矿", "type": "material", "buy_price": 120, "sell_price": 60 },
+  "ore_abyss": { "name": "深渊晶矿", "type": "material", "buy_price": 220, "sell_price": 110 },
+  "essence_void": { "name": "虚空精华", "type": "material", "buy_price": 160, "sell_price": 80, "tags": ["forbidden"] },
+  "gem_ruby": { "name": "血红宝石", "type": "gem", "buy_price": 150, "sell_price": 75, "stats": { "atk": 6 } },
+  "gem_sapphire": { "name": "雾蓝宝石", "type": "gem", "buy_price": 150, "sell_price": 75, "stats": { "sanity_resist": 0.08 } },
+  "gem_jade": { "name": "幽绿翡翠", "type": "gem", "buy_price": 150, "sell_price": 75, "stats": { "crit_rate": 0.04 } },
+  "water_of_oblivion": { "name": "遗忘之水", "type": "consumable", "buy_price": 2000, "sell_price": 500, "tags": ["respec"] },
+  "seed_ash_wheat": { "name": "灰麦种子", "type": "seed", "crop_id": "ash_wheat", "buy_price": 20, "sell_price": 8 },
+  "seed_moon_radish": { "name": "月光萝卜种子", "type": "seed", "crop_id": "moon_radish", "buy_price": 35, "sell_price": 12 },
+  "seed_blood_tomato": { "name": "血番茄种子", "type": "seed", "crop_id": "blood_tomato", "buy_price": 55, "sell_price": 20 },
+  "seed_lantern_melon": { "name": "灯笼瓜种子", "type": "seed", "crop_id": "lantern_melon", "buy_price": 90, "sell_price": 35 },
+  "seed_whisper_pumpkin": { "name": "低语南瓜种子", "type": "seed", "crop_id": "whisper_pumpkin", "buy_price": 140, "sell_price": 60, "tags": ["eldritch"] },
+  "seed_frost_herb": { "name": "霜心草种子", "type": "seed", "crop_id": "frost_herb", "buy_price": 65, "sell_price": 25 },
+  "seed_eye_berry": { "name": "眼球莓种子", "type": "seed", "crop_id": "eye_berry", "buy_price": 220, "sell_price": 90, "tags": ["eldritch"] },
+  "crop_ash_wheat": { "name": "灰麦", "type": "crop", "buy_price": 0, "sell_price": 45 },
+  "crop_moon_radish": { "name": "月光萝卜", "type": "crop", "buy_price": 0, "sell_price": 85 },
+  "crop_blood_tomato": { "name": "血番茄", "type": "crop", "buy_price": 0, "sell_price": 125 },
+  "crop_lantern_melon": { "name": "灯笼瓜", "type": "crop", "buy_price": 0, "sell_price": 220 },
+  "crop_whisper_pumpkin": { "name": "低语南瓜", "type": "crop", "buy_price": 0, "sell_price": 280, "tags": ["eldritch", "forbidden"] },
+  "crop_frost_herb": { "name": "霜心草", "type": "crop", "buy_price": 0, "sell_price": 150 },
+  "crop_eye_berry": { "name": "眼球莓", "type": "crop", "buy_price": 0, "sell_price": 420, "tags": ["eldritch", "forbidden"] },
+  "food_ash_bread": { "name": "灰麦面包", "type": "consumable", "buy_price": 60, "sell_price": 30, "heal_hp": 30, "heal_sta": 35 },
+  "food_exorcism_tea": { "name": "驱邪花茶", "type": "consumable", "buy_price": 95, "sell_price": 45, "heal_sanity": 30 },
+  "potion_hp": { "name": "生命药剂", "type": "consumable", "buy_price": 75, "sell_price": 30, "heal_hp": 60 },
+  "potion_eldritch": { "name": "异种秘药", "type": "consumable", "buy_price": 260, "sell_price": 120, "heal_hp": 50, "heal_mp": 40, "tags": ["eldritch_potion"] },
+  "egg": { "name": "鸡蛋", "type": "material", "buy_price": 0, "sell_price": 40 },
+  "wool": { "name": "羊毛", "type": "material", "buy_price": 0, "sell_price": 75 },
+  "milk": { "name": "鲜奶", "type": "material", "buy_price": 0, "sell_price": 65 },
+  "mist_silk": { "name": "灰雾丝", "type": "material", "buy_price": 0, "sell_price": 140 },
+  "slime_gel": { "name": "史莱姆凝胶", "type": "material", "buy_price": 0, "sell_price": 55 },
+  "raven_trinket": { "name": "夜鸦拾物", "type": "material", "buy_price": 0, "sell_price": 110 },
+  "sprinkler_t1": { "name": "简易洒水器", "type": "placeable", "buy_price": 180, "sell_price": 70 },
+  "sprinkler_t2": { "name": "优质洒水器", "type": "placeable", "buy_price": 420, "sell_price": 160 },
+  "sprinkler_t3": { "name": "秘银洒水器", "type": "placeable", "buy_price": 900, "sell_price": 360 },
+  "fish_silver_carp": { "name": "银鳞鲤", "type": "fish", "buy_price": 0, "sell_price": 65 },
+  "fish_abyss_eel": { "name": "深渊盲鳗", "type": "fish", "buy_price": 0, "sell_price": 180, "tags": ["forbidden"] },
+  "rune_split": { "name": "分裂符文", "type": "rune", "buy_price": 300, "sell_price": 120, "rune_effect": "split_3" },
+  "rune_ember": { "name": "余烬符文", "type": "rune", "buy_price": 300, "sell_price": 120, "rune_effect": "burn_ground" },
+  "book_universal_heal": { "name": "通用技能书·治疗术", "type": "skill_book", "skill_id": "univ_heal", "buy_price": 450, "sell_price": 150 },
+  "book_universal_dash": { "name": "通用技能书·疾行", "type": "skill_book", "skill_id": "univ_dash", "buy_price": 400, "sell_price": 140 },
+  "sword_rusty_watcher": {
+    "name": "生锈的守夜人长剑", "type": "weapon", "weapon_type": "sword", "rarity": "common",
+    "base_stats": { "atk": 10, "atk_speed": 1.0 }, "buy_price": 0, "sell_price": 50,
+    "tags": ["quest", "upgradable"]
+  },
+  "sword_reforged_watcher": {
+    "name": "重铸的守夜人圣剑", "type": "weapon", "weapon_type": "sword", "rarity": "legendary",
+    "base_stats": { "atk": 48, "crit_rate": 0.12, "sanity_resist": 0.2 }, "buy_price": 0, "sell_price": 1500
+  },
+  "bow_rot_root": {
+    "name": "腐根之弓", "type": "weapon", "weapon_type": "bow", "rarity": "epic",
+    "base_stats": { "atk": 30, "crit_rate": 0.1 }, "buy_price": 0, "sell_price": 680
+  },
+  "trident_drowned": {
+    "name": "溺亡者的三叉戟", "type": "weapon", "weapon_type": "greatsword", "rarity": "legendary",
+    "base_stats": { "atk": 52, "atk_speed": 0.9 }, "buy_price": 0, "sell_price": 1600
+  },
+  "tome_thousand_eyes": {
+    "name": "千眼法典", "type": "weapon", "weapon_type": "tome", "rarity": "legendary",
+    "base_stats": { "atk": 44, "skill_dmg_mult": 0.28 }, "buy_price": 0, "sell_price": 1750
+  },
+  "fang_ygsath": {
+    "name": "伊格萨斯之牙", "type": "weapon", "weapon_type": "sword", "rarity": "forbidden",
+    "base_stats": { "atk": 78, "crit_dmg": 0.4 }, "sanity_cost_on_hit": 1.0, "buy_price": 0, "sell_price": 3200,
+    "tags": ["forbidden"]
+  },
+  "armor_mist_hood": {
+    "name": "迷雾猎人兜帽", "type": "armor", "slot": "head", "rarity": "rare", "set_id": "mist_hunter",
+    "base_stats": { "def": 6, "move_speed": 6.0 }, "buy_price": 280, "sell_price": 110
+  },
+  "armor_mist_cloak": {
+    "name": "迷雾猎人风衣", "type": "armor", "slot": "body", "rarity": "rare", "set_id": "mist_hunter",
+    "base_stats": { "def": 10, "crit_rate": 0.04 }, "buy_price": 360, "sell_price": 140
+  },
+  "armor_mist_boots": {
+    "name": "迷雾猎人长靴", "type": "armor", "slot": "boots", "rarity": "rare", "set_id": "mist_hunter",
+    "base_stats": { "def": 5, "move_speed": 8.0 }, "buy_price": 260, "sell_price": 100
+  },
+  "acc_mist_badge": {
+    "name": "迷雾猎人徽章", "type": "accessory", "slot": "accessory_1", "rarity": "rare", "set_id": "mist_hunter",
+    "base_stats": { "luck": 6, "atk": 5 }, "buy_price": 320, "sell_price": 120
+  },
+  "omen_blood_pact": { "name": "觉醒征兆·血契", "type": "material", "buy_price": 0, "sell_price": 0, "tags": ["omen"] },
+  "omen_astral_hunter": { "name": "觉醒征兆·星界", "type": "material", "buy_price": 0, "sell_price": 0, "tags": ["omen"] },
+  "omen_forbidden_whisperer": { "name": "觉醒征兆·禁典", "type": "material", "buy_price": 0, "sell_price": 0, "tags": ["omen"] },
+  "omen_old_watcher": { "name": "觉醒征兆·旧日", "type": "material", "buy_price": 0, "sell_price": 0, "tags": ["omen"] },
+  "omen_flesh_shaper": { "name": "觉醒征兆·血肉", "type": "material", "buy_price": 0, "sell_price": 0, "tags": ["omen"] },
+  "omen_faceless": { "name": "觉醒征兆·无貌", "type": "material", "buy_price": 0, "sell_price": 0, "tags": ["omen"] }
+}

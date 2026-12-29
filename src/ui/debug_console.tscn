@@ -1,0 +1,28 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ui/debug_console.gd" id="1_dc"]
+
+[node name="DebugConsole" type="PanelContainer"]
+visible = false
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = -16.0
+offset_bottom = 112.0
+grow_horizontal = 2
+script = ExtResource("1_dc")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Output" type="RichTextLabel" parent="VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 9
+text = "调试控制台 (~ 开关): give/time/day/level/sanity/tp/omen/spawn/godmode\n"
+
+[node name="Input" type="LineEdit" parent="VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+placeholder_text = "输入调试指令..."

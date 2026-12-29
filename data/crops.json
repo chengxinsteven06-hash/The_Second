@@ -1,0 +1,30 @@
+{
+  "ash_wheat": {
+    "name": "灰麦", "seasons": ["spring", "autumn"], "grow_days": 4,
+    "harvest_item": "crop_ash_wheat", "eldritch": false, "sanity_aura": 0.0
+  },
+  "moon_radish": {
+    "name": "月光萝卜", "seasons": ["spring"], "grow_days": 6,
+    "harvest_item": "crop_moon_radish", "eldritch": false, "sanity_aura": 0.0
+  },
+  "blood_tomato": {
+    "name": "血番茄", "seasons": ["summer"], "grow_days": 8,
+    "harvest_item": "crop_blood_tomato", "eldritch": false, "sanity_aura": 0.0
+  },
+  "lantern_melon": {
+    "name": "灯笼瓜", "seasons": ["summer"], "grow_days": 12,
+    "harvest_item": "crop_lantern_melon", "eldritch": false, "sanity_aura": 0.0
+  },
+  "whisper_pumpkin": {
+    "name": "低语南瓜", "seasons": ["autumn"], "grow_days": 10,
+    "harvest_item": "crop_whisper_pumpkin", "eldritch": true, "sanity_aura": -2.0
+  },
+  "frost_herb": {
+    "name": "霜心草", "seasons": ["winter"], "grow_days": 7,
+    "harvest_item": "crop_frost_herb", "eldritch": false, "sanity_aura": 0.0
+  },
+  "eye_berry": {
+    "name": "眼球莓", "seasons": [], "grow_days": 14,
+    "harvest_item": "crop_eye_berry", "eldritch": true, "sanity_aura": -3.5
+  }
+}

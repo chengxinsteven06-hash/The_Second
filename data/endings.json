@@ -1,0 +1,18 @@
+{
+  "reforge_seal": {
+    "name": "重铸封印",
+    "desc": "你成为新一代守夜人，四座封印重归宁静。",
+    "requires_all_seals": true
+  },
+  "become_vessel": {
+    "name": "成为容器",
+    "desc": "你以自身为牢笼封印伊格萨斯，获得永久的深渊之力。",
+    "requires_all_seals": true,
+    "requires_sanity_resist": 0.2
+  },
+  "embrace_awakening": {
+    "name": "迎接苏醒",
+    "desc": "梦境吞没山谷，开启“梦境模式”新游戏+。",
+    "requires_cult_or_faceless": true
+  }
+}

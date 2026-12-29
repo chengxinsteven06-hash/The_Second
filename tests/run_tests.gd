@@ -52,6 +52,7 @@ func _run_all() -> void:
 	_test_m4_combat_mine_loot()
 	_test_m5_classes_and_hidden()
 	_test_m6_forge_relics_buildings_skills()
+	_test_m7_sanity_seals_blood_moon_endings()
 
 	print("TEST SUMMARY: passed=%d failed=%d" % [_passed, _failed])
 	if _failed > 0:
@@ -384,3 +385,66 @@ func _test_m6_forge_relics_buildings_skills() -> void:
 	_assert_true(bool(cr.get("ok", false)), "M6 craft eldritch potion ok")
 	var fish: Dictionary = net.call("submit", {"type": "catch_fish"}) as Dictionary
 	_assert_true(bool(fish.get("ok", false)), "M6 catch fish ok")
+
+
+func _test_m7_sanity_seals_blood_moon_endings() -> void:
+	var ws: Node = root.get_node("WorldState")
+	var net: Node = root.get_node("Net")
+	var clock: Node = root.get_node("GameClock")
+	var san_cls: GDScript = load("res://src/core/sanity_system.gd") as GDScript
+	var combat_cls: GDScript = load("res://src/core/combat_system.gd") as GDScript
+	var hc_cls: GDScript = load("res://src/core/hidden_class_system.gd") as GDScript
+	ws.call("reset_world", 707)
+
+	# 软着陆期间理智不下降
+	var s1: Dictionary = net.call("submit", {"type": "apply_sanity", "delta": -40.0, "source": "night"}) as Dictionary
+	_assert_eq(str(s1.get("blocked", "")), "soft_landing", "M7 soft landing blocks sanity decay on Day 1")
+	_assert_near(float(s1.get("sanity", 0.0)), 100.0, 0.01, "M7 sanity remains 100 during soft landing")
+
+	# 第 4 天解除软着陆，验证 4 档状态
+	clock.call("set_day_number", 4)
+	var s2: Dictionary = net.call("submit", {"type": "apply_sanity", "delta": -50.0, "source": "night"}) as Dictionary
+	_assert_eq(str(s2.get("tier", "")), "uneasy", "M7 sanity 50 is uneasy")
+	var s3: Dictionary = net.call("submit", {"type": "apply_sanity", "delta": -30.0, "source": "abyss"}) as Dictionary
+	_assert_eq(str(s3.get("tier", "")), "mad", "M7 sanity 20 is mad")
+	_assert_eq(str(san_cls.call("get_tier", 5.0)), "breakdown", "M7 sanity 5 is breakdown")
+
+	# 4 位季节 Boss 解锁全部 4 座封印
+	for boss_id in ["boss_rot_mother", "boss_drowned_king", "boss_thousand_scribe", "boss_frost_prophet"]:
+		var bid: int = int(ws.call("spawn_entity", {
+			"kind": "monster", "monster_id": boss_id, "zone_id": "abyss", "floor": 35,
+			"x": 100.0, "y": 100.0, "hp": 1, "max_hp": 1, "def": 0
+		}))
+		combat_cls.call("apply_damage_to_entity", 1, bid, 999.0, false)
+	var seals: Dictionary = (ws.get("world_data") as Dictionary).get("seals", {}) as Dictionary
+	_assert_true(bool(seals.get("east_forest", false)) and bool(seals.get("south_coast", false)) and bool(seals.get("west_ruins", false)) and bool(seals.get("north_frost", false)), "M7 all 4 seasonal seals unlocked by bosses")
+
+	# 血月之夜（手动与加固模式）
+	ws.call("add_gold", 1, 2000)
+	net.call("submit", {"type": "add_item", "item_id": "wood", "qty": 20})
+	net.call("submit", {"type": "add_item", "item_id": "stone", "qty": 20})
+	net.call("submit", {"type": "add_item", "item_id": "ore_iron", "qty": 10})
+	net.call("submit", {"type": "place_building", "building_id": "watchtower", "tx": 1, "ty": 1})
+	net.call("submit", {"type": "place_building", "building_id": "arrow_tower", "tx": 3, "ty": 1})
+	var bm_auto: Dictionary = net.call("submit", {"type": "trigger_blood_moon", "auto_resolve": true}) as Dictionary
+	_assert_true(bool(bm_auto.get("ok", false)) and bool(bm_auto.get("auto_resolve", false)), "M7 blood moon auto_resolve ok")
+	var bm_man: Dictionary = net.call("submit", {"type": "trigger_blood_moon", "auto_resolve": false}) as Dictionary
+	_assert_eq(str(bm_man.get("reward_tier", "")), "S", "M7 blood moon S tier defense ok")
+
+	# 梦渊 35 层无貌者保底判定
+	var p: Dictionary = ws.call("get_player", 1) as Dictionary
+	var om: Dictionary = p.get("omen", {}) as Dictionary
+	om["faceless"] = 4999
+	p["omen"] = om
+	var fl: String = str(hc_cls.call("roll_event", 1, "kill_monster", {"zone_id": "abyss", "floor": 35}))
+	_assert_eq(fl, "faceless", "M7 faceless hidden class triggers in Abyss 35F")
+
+	# 3 个结局均达成且允许通关后继续
+	var e1: Dictionary = net.call("submit", {"type": "trigger_ending", "ending_id": "reforge_seal"}) as Dictionary
+	_assert_true(bool(e1.get("ok", false)) and bool(e1.get("can_continue", false)), "M7 ending reforge_seal ok")
+	(p.get("stats", {}) as Dictionary)["sanity_resist"] = 0.25
+	var e2: Dictionary = net.call("submit", {"type": "trigger_ending", "ending_id": "become_vessel"}) as Dictionary
+	_assert_true(bool(e2.get("ok", false)) and bool(p.get("vessel_blessing", false)), "M7 ending become_vessel grants blessing")
+	(ws.get("world_data") as Dictionary)["cult_favor"] = 60
+	var e3: Dictionary = net.call("submit", {"type": "trigger_ending", "ending_id": "embrace_awakening"}) as Dictionary
+	_assert_true(bool(e3.get("ok", false)) and bool((ws.get("world_data") as Dictionary).get("ng_plus_dream", false)), "M7 ending embrace_awakening unlocks dream NG+")

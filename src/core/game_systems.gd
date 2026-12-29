@@ -15,6 +15,9 @@ const _ForgeSystem = preload("res://src/core/forge_system.gd")
 const _RelicSystem = preload("res://src/core/relic_system.gd")
 const _BuildingSystem = preload("res://src/core/building_system.gd")
 const _LifeSkillsSystem = preload("res://src/core/life_skills_system.gd")
+const _SanitySystem = preload("res://src/core/sanity_system.gd")
+const _BloodMoonSystem = preload("res://src/core/blood_moon_system.gd")
+const _EndingSystem = preload("res://src/core/ending_system.gd")
 
 static var _registered: bool = false
 
@@ -35,3 +38,6 @@ static func register_all() -> void:
 	_RelicSystem.register()
 	_BuildingSystem.register()
 	_LifeSkillsSystem.register()
+	_SanitySystem.register()
+	_BloodMoonSystem.register()
+	_EndingSystem.register()

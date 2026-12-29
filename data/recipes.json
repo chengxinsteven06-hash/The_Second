@@ -1,0 +1,9 @@
+{
+  "cook_ash_bread": { "name": "灰麦面包", "skill": "cooking", "ingredients": { "crop_ash_wheat": 1 }, "output": "food_ash_bread", "qty": 1, "xp": 15 },
+  "cook_exorcism_tea": { "name": "驱邪花茶", "skill": "cooking", "ingredients": { "crop_moon_radish": 1 }, "output": "food_exorcism_tea", "qty": 1, "xp": 22 },
+  "alchemy_hp_potion": { "name": "生命药剂", "skill": "cooking", "ingredients": { "crop_blood_tomato": 1 }, "output": "potion_hp", "qty": 1, "xp": 20 },
+  "alchemy_eldritch_potion": { "name": "异种秘药", "skill": "cooking", "ingredients": { "crop_whisper_pumpkin": 1 }, "output": "potion_eldritch", "qty": 1, "xp": 45, "eldritch": true },
+  "craft_sprinkler_t1": { "name": "简易洒水器", "skill": "smithing", "ingredients": { "ore_iron": 2, "wood": 2 }, "output": "sprinkler_t1", "qty": 1, "xp": 20 },
+  "craft_sprinkler_t2": { "name": "优质洒水器", "skill": "smithing", "ingredients": { "ore_iron": 4, "ore_shadow": 2 }, "output": "sprinkler_t2", "qty": 1, "xp": 35 },
+  "craft_sprinkler_t3": { "name": "秘银洒水器", "skill": "smithing", "ingredients": { "ore_shadow": 4, "ore_frost": 2 }, "output": "sprinkler_t3", "qty": 1, "xp": 55 }
+}

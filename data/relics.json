@@ -1,0 +1,11 @@
+{
+  "grandfather_pocketwatch": { "name": "祖父的怀表", "series": "four_seals", "desc": "每天多 1 小时 (02:00→03:00)", "stats": { "luck": 2 } },
+  "rainfrog_amulet": { "name": "雨蛙护符", "series": "four_seals", "desc": "雨天全属性 +10%", "stats": {} },
+  "harvest_heart": { "name": "丰收之心", "series": "four_seals", "desc": "击杀怪物 5% 让附近作物生长 1 天", "stats": { "max_hp": 15 } },
+  "watcher_lantern": { "name": "守夜人的提灯", "series": "four_seals", "desc": "夜晚视野 +50%，理智下降 -30%", "stats": { "sanity_resist": 0.1 } },
+  "drowned_bell": { "name": "溺亡者的铃铛", "series": "forbidden_eye", "desc": "钓鱼上钩更快", "stats": { "luck": 4 } },
+  "greedy_skull": { "name": "贪婪骷髅", "series": "forbidden_eye", "desc": "金币掉落 +50%，受伤 +20%", "stats": {} },
+  "nameless_mask": { "name": "无名者的面具", "series": "forbidden_eye", "desc": "隐藏职业概率 ×2，NPC 好感获取 -50%", "stats": {} },
+  "whispering_eye": { "name": "低语之眼", "series": "forbidden_eye", "desc": "看见隐藏房间，理智上限 -20", "forbidden": true, "max_sanity_penalty": 20.0, "stats": { "crit_rate": 0.08 } },
+  "abyss_heart": { "name": "深渊之心", "series": "forbidden_eye", "desc": "理智低于 30 时伤害 +60%", "forbidden": true, "stats": {} }
+}

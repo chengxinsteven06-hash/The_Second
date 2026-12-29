@@ -51,6 +51,7 @@ func _run_all() -> void:
 	_test_m3_npc_shop_quests()
 	_test_m4_combat_mine_loot()
 	_test_m5_classes_and_hidden()
+	_test_m6_forge_relics_buildings_skills()
 
 	print("TEST SUMMARY: passed=%d failed=%d" % [_passed, _failed])
 	if _failed > 0:
@@ -325,3 +326,61 @@ func _test_m5_classes_and_hidden() -> void:
 	p["omen"] = om
 	var ow: String = str(hc_cls.call("roll_event", 1, "survive_blood_moon", {"all_defenses_intact": true}))
 	_assert_eq(ow, "old_watcher", "M5 pity triggers old_watcher omen")
+
+
+func _test_m6_forge_relics_buildings_skills() -> void:
+	var ws: Node = root.get_node("WorldState")
+	var net: Node = root.get_node("Net")
+	var relic_cls: GDScript = load("res://src/core/relic_system.gd") as GDScript
+	var ls_cls: GDScript = load("res://src/core/life_skills_system.gd") as GDScript
+	var inv_cls: GDScript = load("res://src/core/inventory_system.gd") as GDScript
+	ws.call("reset_world", 606)
+	ws.call("add_gold", 1, 5000)
+
+	# 装备 -> 强化 -> 重铸 -> 镶嵌 -> 附魔 完整养成链路
+	net.call("submit", {"type": "add_item", "item_id": "sword_rusty_watcher", "qty": 1, "extra": {"max_gems": 2, "affixes": [], "gems": []}})
+	net.call("submit", {"type": "equip_item", "slot_index": 0, "equip_slot": "main_hand"})
+	var enh: Dictionary = net.call("submit", {"type": "enhance_item", "equip_slot": "main_hand"}) as Dictionary
+	_assert_true(bool(enh.get("ok", false)) and int(enh.get("enhance_level", 0)) == 1, "M6 enhance weapon +1 ok")
+	var ref: Dictionary = net.call("submit", {"type": "reforge_item", "equip_slot": "main_hand", "affix_idx": 0}) as Dictionary
+	_assert_true(bool(ref.get("ok", false)), "M6 reforge affix ok")
+	net.call("submit", {"type": "add_item", "item_id": "gem_ruby", "qty": 1})
+	var sg: Dictionary = net.call("submit", {"type": "socket_gem", "equip_slot": "main_hand", "gem_id": "gem_ruby"}) as Dictionary
+	_assert_true(bool(sg.get("ok", false)), "M6 socket ruby gem ok")
+	net.call("submit", {"type": "add_item", "item_id": "crop_whisper_pumpkin", "qty": 2})
+	var ec: Dictionary = net.call("submit", {"type": "enchant_item", "equip_slot": "main_hand", "enchant_id": "eldritch_edge"}) as Dictionary
+	_assert_true(bool(ec.get("ok", false)), "M6 eldritch enchant ok")
+
+	# 遗物栏 & 图鉴系列收集
+	for rid in ["grandfather_pocketwatch", "rainfrog_amulet", "harvest_heart", "watcher_lantern"]:
+		net.call("submit", {"type": "grant_relic", "relic_id": rid})
+	_assert_true(bool(relic_cls.call("is_series_complete", 1, "four_seals")), "M6 four_seals relic series complete")
+	var er: Dictionary = net.call("submit", {"type": "equip_relic", "relic_id": "watcher_lantern"}) as Dictionary
+	_assert_true(bool(er.get("ok", false)), "M6 equip watcher_lantern ok")
+
+	# 建筑放置与升级 + 加工机器 + 奇幻动物次日结算
+	net.call("submit", {"type": "add_item", "item_id": "wood", "qty": 50})
+	net.call("submit", {"type": "add_item", "item_id": "stone", "qty": 30})
+	net.call("submit", {"type": "add_item", "item_id": "ore_iron", "qty": 20})
+	var b1: Dictionary = net.call("submit", {"type": "place_building", "building_id": "warehouse", "tx": 2, "ty": 2}) as Dictionary
+	var b2: Dictionary = net.call("submit", {"type": "place_building", "building_id": "coop", "tx": 5, "ty": 2}) as Dictionary
+	var b3: Dictionary = net.call("submit", {"type": "place_building", "building_id": "workshop", "tx": 9, "ty": 2}) as Dictionary
+	_assert_true(bool(b1.get("ok", false)) and bool(b2.get("ok", false)) and bool(b3.get("ok", false)), "M6 place 3 buildings ok")
+	var up: Dictionary = net.call("submit", {"type": "upgrade_building", "building_id": int(b1.get("building_id", 1))}) as Dictionary
+	_assert_eq(int(up.get("tier", 0)), 2, "M6 upgrade building to tier 2 ok")
+
+	net.call("submit", {"type": "place_machine", "machine_type": "furnace", "tx": 4, "ty": 4})
+	net.call("submit", {"type": "buy_animal", "animal_type": "greymist_moth"})
+	net.call("submit", {"type": "request_sleep"})
+	_assert_true(int(inv_cls.call("count_item", 1, "mist_silk")) >= 1, "M6 greymist_moth produced mist_silk on day advance")
+	var mach: Dictionary = ((ws.get("world_data") as Dictionary).get("machines", {}) as Dictionary).get("4,4", {}) as Dictionary
+	_assert_true(bool(mach.get("ready", false)), "M6 furnace settled ready on day advance")
+
+	# 生活技能 Lv5/Lv10 专精 + 异种药剂合成 + 钓鱼
+	ls_cls.call("add_xp", 1, "farming", 2000)
+	var sp: Dictionary = net.call("submit", {"type": "choose_life_spec", "skill_id": "farming", "tier": 5, "spec": "farmer"}) as Dictionary
+	_assert_true(bool(sp.get("ok", false)), "M6 choose farming Lv5 spec ok")
+	var cr: Dictionary = net.call("submit", {"type": "craft_recipe", "recipe_id": "alchemy_eldritch_potion"}) as Dictionary
+	_assert_true(bool(cr.get("ok", false)), "M6 craft eldritch potion ok")
+	var fish: Dictionary = net.call("submit", {"type": "catch_fish"}) as Dictionary
+	_assert_true(bool(fish.get("ok", false)), "M6 catch fish ok")

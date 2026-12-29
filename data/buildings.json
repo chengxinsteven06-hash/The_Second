@@ -1,0 +1,15 @@
+{
+  "warehouse": { "name": "仓库", "cost_gold": 200, "cost_items": { "wood": 10 }, "max_tier": 3 },
+  "coop": { "name": "鸡舍", "cost_gold": 350, "cost_items": { "wood": 15, "stone": 5 }, "max_tier": 3 },
+  "barn": { "name": "畜棚", "cost_gold": 500, "cost_items": { "wood": 20, "stone": 10 }, "max_tier": 3 },
+  "workshop": { "name": "工坊", "cost_gold": 450, "cost_items": { "wood": 12, "ore_iron": 4 }, "max_tier": 3 },
+  "alchemy_tower": { "name": "炼金塔", "cost_gold": 650, "cost_items": { "stone": 15, "ore_shadow": 3 }, "max_tier": 3 },
+  "watchtower": { "name": "守望塔", "cost_gold": 600, "cost_items": { "stone": 16, "ore_iron": 5 }, "max_tier": 3, "defense": 40 },
+  "watcher_vault": { "name": "守夜人密室", "cost_gold": 0, "cost_items": {}, "max_tier": 2 },
+  "wood_fence": { "name": "木栅栏", "cost_gold": 30, "cost_items": { "wood": 2 }, "max_tier": 1, "defense": 10 },
+  "stone_wall": { "name": "石墙", "cost_gold": 60, "cost_items": { "stone": 3 }, "max_tier": 1, "defense": 22 },
+  "arrow_tower": { "name": "箭塔", "cost_gold": 180, "cost_items": { "wood": 6, "ore_iron": 2 }, "max_tier": 2, "defense": 35 },
+  "brazier_trap": { "name": "火盆陷阱", "cost_gold": 120, "cost_items": { "stone": 4, "ore_iron": 1 }, "max_tier": 1, "defense": 20 },
+  "purification_totem": { "name": "净化图腾", "cost_gold": 260, "cost_items": { "purification_salt": 4, "ore_shadow": 1 }, "max_tier": 1, "defense": 30 },
+  "decoy_scarecrow": { "name": "诱饵稻草人", "cost_gold": 80, "cost_items": { "fiber": 6, "wood": 2 }, "max_tier": 1, "defense": 15 }
+}

@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/world/game_world.gd" id="1_gw"]
+[ext_resource type="Shader" path="res://assets/shaders/sanity_vignette.gdshader" id="2_san"]
+[ext_resource type="PackedScene" path="res://src/ui/hud.tscn" id="3_hud"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sanity"]
+shader = ExtResource("2_san")
+shader_parameter/sanity_ratio = 1.0
+shader_parameter/time_sec = 0.0
+
+[node name="GameWorld" type="Node2D"]
+script = ExtResource("1_gw")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+
+[node name="GroundLayer" type="Node2D" parent="."]
+
+[node name="FarmOverlay" type="Node2D" parent="."]
+
+[node name="Entities" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="PostFX" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="SanityRect" type="ColorRect" parent="PostFX"]
+visible = false
+material = SubResource("ShaderMaterial_sanity")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]

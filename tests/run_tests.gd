@@ -50,6 +50,7 @@ func _run_all() -> void:
 	_test_m2_farming_and_save()
 	_test_m3_npc_shop_quests()
 	_test_m4_combat_mine_loot()
+	_test_m5_classes_and_hidden()
 
 	print("TEST SUMMARY: passed=%d failed=%d" % [_passed, _failed])
 	if _failed > 0:
@@ -260,3 +261,67 @@ func _test_m4_combat_mine_loot() -> void:
 	var rec_res: Dictionary = net.call("submit", {"type": "recover_dungeon_drop", "zone_id": "mine", "floor": 10}) as Dictionary
 	_assert_true(bool(rec_res.get("ok", false)), "M4 dungeon drop recovered")
 	stats_cls.call("recalc", 1)
+
+
+func _test_m5_classes_and_hidden() -> void:
+	var ws: Node = root.get_node("WorldState")
+	var net: Node = root.get_node("Net")
+	var reg: Node = root.get_node("Registry")
+	var hc_cls: GDScript = load("res://src/core/hidden_class_system.gd") as GDScript
+	ws.call("reset_world", 505)
+
+	# 5 大基础职业都可以选并释放 Q 技能
+	var bases: Array = reg.call("get_base_classes") as Array
+	_assert_eq(bases.size(), 5, "M5 has 5 base classes")
+	for cid_var in bases:
+		var cid: String = str(cid_var)
+		var sr: Dictionary = net.call("submit", {"type": "select_class", "class_id": cid}) as Dictionary
+		_assert_true(bool(sr.get("ok", false)), "M5 select class " + cid)
+		var p_tmp: Dictionary = ws.call("get_player", 1) as Dictionary
+		p_tmp["mp"] = 100.0
+		var cr: Dictionary = net.call("submit", {"type": "cast_skill", "slot_idx": 0, "dir_x": 1.0, "dir_y": 0.0}) as Dictionary
+		_assert_true(bool(cr.get("ok", false)), "M5 cast Q skill for " + cid)
+
+	# 选定剑士 -> 天赋加点 -> Lv20 圣堂进阶
+	net.call("submit", {"type": "select_class", "class_id": "swordsman"})
+	var p: Dictionary = ws.call("get_player", 1) as Dictionary
+	p["level"] = 20
+	p["talent_points"] = 5
+	var tr: Dictionary = net.call("submit", {"type": "allocate_talent", "node_id": "col0_n0"}) as Dictionary
+	_assert_true(bool(tr.get("ok", false)), "M5 allocate talent ok")
+	(ws.get("world_data") as Dictionary)["sanctum_open"] = true
+	var adv: Dictionary = net.call("submit", {"type": "advance_class", "target_class_id": "sword_saint"}) as Dictionary
+	_assert_true(bool(adv.get("ok", false)), "M5 Lv20 advance to sword_saint ok")
+
+	# 隐藏职业概率修正 + 保底触发 + 试炼解锁
+	var hc_def: Dictionary = reg.call("get_class_def", "blood_pact_blade") as Dictionary
+	p["sanity"] = 20.0
+	p["relics"] = ["nameless_mask"]
+	var boosted: float = float(hc_cls.call("compute_chance", p, hc_def))
+	_assert_true(boosted > float(hc_def.get("base_chance", 0.015)) * 2.9, "M5 low sanity + mask boosts hidden chance")
+
+	p["hp"] = 10
+	p["max_hp"] = 100
+	var om: Dictionary = p.get("omen", {}) as Dictionary
+	om["blood_pact_blade"] = 149
+	p["omen"] = om
+	var triggered: String = str(hc_cls.call("roll_event", 1, "kill_elite", {}))
+	_assert_eq(triggered, "blood_pact_blade", "M5 pity triggers blood_pact_blade omen")
+	var done_q: Dictionary = net.call("submit", {"type": "complete_quest", "quest_id": "q_hidden_blood_pact"}) as Dictionary
+	_assert_true(bool(done_q.get("ok", false)), "M5 complete blood_pact trial unlocks hidden class")
+	_assert_eq(str(p.get("class_id", "")), "blood_pact_blade", "M5 class switched to blood_pact_blade")
+
+	# 遗忘之水重选职业后仍保留已解锁隐藏职业
+	net.call("submit", {"type": "add_item", "item_id": "water_of_oblivion", "qty": 1})
+	var rr: Dictionary = net.call("submit", {"type": "respec_class", "new_base_class_id": "guardian"}) as Dictionary
+	_assert_true(bool(rr.get("ok", false)), "M5 respec to guardian ok")
+	var unlocked: Array = p.get("unlocked_hidden_classes", []) as Array
+	_assert_true(unlocked.has("blood_pact_blade"), "M5 unlocked hidden class preserved after respec")
+	var sw: Dictionary = net.call("submit", {"type": "switch_hidden_class", "hidden_class_id": "blood_pact_blade"}) as Dictionary
+	_assert_true(bool(sw.get("ok", false)), "M5 can switch back to unlocked hidden class")
+
+	# 旧日守望者保底触发
+	om["old_watcher"] = 29
+	p["omen"] = om
+	var ow: String = str(hc_cls.call("roll_event", 1, "survive_blood_moon", {"all_defenses_intact": true}))
+	_assert_eq(ow, "old_watcher", "M5 pity triggers old_watcher omen")

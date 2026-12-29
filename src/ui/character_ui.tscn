@@ -1,0 +1,57 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ui/character_ui.gd" id="1_char"]
+
+[node name="CharacterUI" type="PanelContainer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -95.0
+offset_right = 150.0
+offset_bottom = 95.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_char")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "角色与天赋 (C)"
+horizontal_alignment = 1
+
+[node name="InfoLabel" type="RichTextLabel" parent="VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 9
+
+[node name="TalentRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="BtnCol0" type="Button" parent="VBox/TalentRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "+攻势天赋"
+
+[node name="BtnCol1" type="Button" parent="VBox/TalentRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "+坚韧天赋"
+
+[node name="BtnCol2" type="Button" parent="VBox/TalentRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "+命格天赋"
+
+[node name="BtnClose" type="Button" parent="VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "关闭"

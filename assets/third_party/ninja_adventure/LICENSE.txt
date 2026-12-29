@@ -1,0 +1,7 @@
+﻿Ninja Adventure - Asset Pack by pixel-boy & AAA
+License: CC0 1.0 Universal (Public Domain)
+Source: https://pixel-boy.itch.io/ninja-adventure-asset-pack
+GitHub Mirror: https://github.com/pixel-boy/NinjaAdventure
+
+You can copy, modify, distribute and perform the work, even for commercial purposes,
+all without asking permission.

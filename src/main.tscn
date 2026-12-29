@@ -1,0 +1,91 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/main.gd" id="1_main"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="Bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.06, 0.06, 0.1, 1)
+
+[node name="MenuPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = -95.0
+offset_right = 90.0
+offset_bottom = 95.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="MenuPanel"]
+layout_mode = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="MenuPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.78, 0.62, 1)
+text = "沉眠之谷"
+horizontal_alignment = 1
+
+[node name="SubLabel" type="Label" parent="MenuPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.58, 0.68, 1)
+text = "The Sleeping Vale"
+horizontal_alignment = 1
+
+[node name="BtnNew" type="Button" parent="MenuPanel/VBox"]
+layout_mode = 2
+text = "开始新旅程"
+
+[node name="BtnLoad" type="Button" parent="MenuPanel/VBox"]
+layout_mode = 2
+text = "继续存档"
+
+[node name="BtnMultiplayer" type="Button" parent="MenuPanel/VBox"]
+layout_mode = 2
+text = "联机合作 (LAN)"
+
+[node name="BtnSettings" type="Button" parent="MenuPanel/VBox"]
+layout_mode = 2
+text = "设置"
+
+[node name="BtnQuit" type="Button" parent="MenuPanel/VBox"]
+layout_mode = 2
+text = "退出"
+
+[node name="TopRight" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -110.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = 22.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="FpsLabel" type="Label" parent="TopRight"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(0.65, 0.7, 0.75, 0.85)
+text = "FPS 60 / 60"
+horizontal_alignment = 2

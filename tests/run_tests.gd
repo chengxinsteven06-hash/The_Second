@@ -1,0 +1,168 @@
+extends SceneTree
+
+## 轻量级 Headless 自动化测试框架：按里程碑逐步验证 M0 → M9 核心逻辑。
+
+var _passed: int = 0
+var _failed: int = 0
+var _errors: Array[String] = []
+
+
+func _init() -> void:
+	call_deferred("_run_all")
+
+
+func _assert_true(cond: bool, msg: String) -> void:
+	if cond:
+		_passed += 1
+	else:
+		_failed += 1
+		_errors.append("FAIL: " + msg)
+		printerr("FAIL: " + msg)
+
+
+func _assert_eq(actual: Variant, expected: Variant, msg: String) -> void:
+	if actual == expected:
+		_passed += 1
+	else:
+		_failed += 1
+		var line: String = "FAIL: %s (expected=%s, actual=%s)" % [msg, str(expected), str(actual)]
+		_errors.append(line)
+		printerr(line)
+
+
+func _assert_near(actual: float, expected: float, eps: float, msg: String) -> void:
+	if absf(actual - expected) <= eps:
+		_passed += 1
+	else:
+		_failed += 1
+		var line: String = "FAIL: %s (expected=%.4f, actual=%.4f)" % [msg, expected, actual]
+		_errors.append(line)
+		printerr(line)
+
+
+func _run_all() -> void:
+	var systems_script: GDScript = load("res://src/core/game_systems.gd") as GDScript
+	if systems_script != null:
+		systems_script.call("register_all")
+
+	_test_m0_core()
+	_test_m1_world_and_clock()
+	_test_m2_farming_and_save()
+
+	print("TEST SUMMARY: passed=%d failed=%d" % [_passed, _failed])
+	if _failed > 0:
+		quit(1)
+	else:
+		quit(0)
+
+
+func _test_m0_core() -> void:
+	var ws: Node = root.get_node("WorldState")
+	var clock: Node = root.get_node("GameClock")
+	var rng: Node = root.get_node("RngService")
+	var settings: Node = root.get_node("Settings")
+	var save_mgr: Node = root.get_node("SaveManager")
+
+	ws.call("reset_world", 12345)
+	_assert_eq(int(settings.call("get_effective_fps_cap")), 60, "M0 default FPS cap is 60")
+	settings.call("_notification", Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	_assert_eq(int(settings.call("get_effective_fps_cap")), 10, "M0 unfocused FPS drops to 10")
+	settings.call("_notification", Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+	_assert_eq(int(settings.call("get_effective_fps_cap")), 60, "M0 refocused FPS restores to 60")
+
+	_assert_true(bool(clock.call("is_soft_landing")), "M0 Day 1 is soft landing")
+	var r1: float = float(rng.call("derive_rng", &"test", "salt1").randf())
+	var r2: float = float(rng.call("derive_rng", &"test", "salt1").randf())
+	_assert_near(r1, r2, 0.00001, "M0 RngService deterministic for same seed+domain+salt")
+
+	var test_dir: String = "user://test_saves_m0"
+	_assert_true(bool(save_mgr.call("save_slot", "slot1", test_dir)), "M0 save_slot succeeds")
+	_assert_true(FileAccess.file_exists(test_dir + "/slot1/world.json"), "M0 world.json created separately")
+	_assert_true(FileAccess.file_exists(test_dir + "/slot1/players/1.json"), "M0 players/1.json created separately")
+
+
+func _test_m1_world_and_clock() -> void:
+	var ws: Node = root.get_node("WorldState")
+	var net: Node = root.get_node("Net")
+	var clock: Node = root.get_node("GameClock")
+	ws.call("reset_world", 777)
+
+	# 移动与冲刺体力消耗
+	var res_move: Dictionary = net.call("submit", {"type": "move", "x": 120.0, "y": 140.0, "sprint": true, "dt": 1.0}) as Dictionary
+	_assert_true(bool(res_move.get("ok", false)), "M1 move command ok")
+	var p: Dictionary = ws.call("get_player", 1) as Dictionary
+	_assert_near(float(p.get("x", 0.0)), 120.0, 0.01, "M1 player x updated via command")
+	_assert_true(float(p.get("sta", 100.0)) < 100.0, "M1 sprint consumes stamina")
+
+	# 场景切换
+	var res_zone: Dictionary = net.call("submit", {"type": "change_zone", "zone_id": "town", "floor": 0, "x": 64.0, "y": 96.0}) as Dictionary
+	_assert_true(bool(res_zone.get("ok", false)), "M1 change_zone ok")
+	_assert_eq(str(p.get("zone_id", "")), "town", "M1 player zone updated to town")
+
+	# 睡觉推进天数 + 前三天软着陆结束
+	net.call("submit", {"type": "request_sleep"})
+	_assert_eq(int(clock.get("day")), 2, "M1 sleep advances to day 2")
+	_assert_true(bool(clock.call("is_soft_landing")), "M1 day 2 still soft landing")
+	net.call("submit", {"type": "request_sleep"})
+	net.call("submit", {"type": "request_sleep"})
+	_assert_eq(int(clock.get("day")), 4, "M1 sleep advances to day 4")
+	_assert_true(not bool(clock.call("is_soft_landing")), "M1 day 4 ends soft landing")
+
+	# 02:00 昏倒金币惩罚上限 1000
+	ws.call("add_gold", 1, 20000)
+	var po: Dictionary = net.call("submit", {"type": "pass_out", "reason": "late"}) as Dictionary
+	_assert_eq(int(po.get("gold_lost", 0)), 1000, "M1 pass_out gold loss capped at 1000")
+
+
+func _test_m2_farming_and_save() -> void:
+	# 完整 M2 测试在 M2 数据文件完成后启用
+	var reg: Node = root.get_node("Registry")
+	var items: Dictionary = reg.get("items") as Dictionary
+	if items.is_empty():
+		return
+	var ws: Node = root.get_node("WorldState")
+	var net: Node = root.get_node("Net")
+	var save_mgr: Node = root.get_node("SaveManager")
+	var inv_cls: GDScript = load("res://src/core/inventory_system.gd") as GDScript
+	var farm_cls: GDScript = load("res://src/core/farm_system.gd") as GDScript
+
+	ws.call("reset_world", 999)
+	inv_cls.call("grant_starter_kit", 1)
+	farm_cls.call("seed_initial_farm_layout")
+
+	# 净化腐土 -> 锄地 -> 播种 -> 浇水 -> 睡4天 -> 收获 -> 售卖 -> 次日结算 -> 存档读档
+	var pu: Dictionary = net.call("submit", {"type": "purify_soil", "tx": 18, "ty": 11}) as Dictionary
+	_assert_true(bool(pu.get("ok", false)), "M2 purify corrupt soil ok")
+	var ti: Dictionary = net.call("submit", {"type": "use_tool", "tool_id": "tool_hoe", "tx": 18, "ty": 11}) as Dictionary
+	_assert_true(bool(ti.get("ok", false)), "M2 hoe tilled purified soil")
+	var pl: Dictionary = net.call("submit", {"type": "plant", "tx": 18, "ty": 11, "seed_id": "seed_ash_wheat"}) as Dictionary
+	_assert_true(bool(pl.get("ok", false)), "M2 plant ash wheat ok")
+
+	for d in range(4):
+		net.call("submit", {"type": "use_tool", "tool_id": "tool_watering_can", "tx": 18, "ty": 11})
+		net.call("submit", {"type": "request_sleep"})
+
+	var hv: Dictionary = net.call("submit", {"type": "harvest", "tx": 18, "ty": 11}) as Dictionary
+	_assert_true(bool(hv.get("ok", false)), "M2 harvest mature crop ok")
+	_assert_true(int(inv_cls.call("count_item", 1, "crop_ash_wheat")) >= 1, "M2 harvested crop added to inventory")
+
+	# 找回作物槽位放入售卖箱
+	var p: Dictionary = ws.call("get_player", 1) as Dictionary
+	var inv: Array = p.get("inventory", []) as Array
+	var wheat_idx: int = -1
+	for i in range(inv.size()):
+		if str((inv[i] as Dictionary).get("item_id", "")) == "crop_ash_wheat":
+			wheat_idx = i
+			break
+	var gold_before: int = int(ws.call("get_gold", 1))
+	var sh: Dictionary = net.call("submit", {"type": "ship_item", "slot_index": wheat_idx, "qty": 1}) as Dictionary
+	_assert_true(bool(sh.get("ok", false)), "M2 ship item ok")
+	net.call("submit", {"type": "request_sleep"})
+	_assert_true(int(ws.call("get_gold", 1)) > gold_before, "M2 shipping bin settled gold next day")
+
+	var expected_gold: int = int(ws.call("get_gold", 1))
+	var test_dir: String = "user://test_saves_m2"
+	_assert_true(bool(save_mgr.call("save_slot", "m2slot", test_dir)), "M2 save_slot ok")
+	ws.call("reset_world", 1)
+	_assert_true(bool(save_mgr.call("load_slot", "m2slot", test_dir)), "M2 load_slot ok")
+	_assert_eq(int(ws.call("get_gold", 1)), expected_gold, "M2 loaded gold matches saved gold")

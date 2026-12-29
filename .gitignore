@@ -1,0 +1,17 @@
+# Godot 4+
+.godot/
+*.translation
+.import/
+
+# Saves & local runtime data
+saves/
+*.save
+*.log
+*.tmp
+
+# OS / IDE
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/

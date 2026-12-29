@@ -1,0 +1,64 @@
+{
+  "edwin": {
+    "name": "老埃德温", "role": "守夜人公会长", "zone": "town", "x": 160, "y": 96,
+    "favorite_gifts": ["food_exorcism_tea", "ore_shadow"],
+    "companion": true,
+    "shop": []
+  },
+  "leah": {
+    "name": "莉娅", "role": "铁匠", "zone": "town", "x": 400, "y": 112,
+    "favorite_gifts": ["ore_iron", "gem_ruby"],
+    "companion": true,
+    "shop": ["ore_iron", "sprinkler_t1", "sprinkler_t2"]
+  },
+  "casper": {
+    "name": "卡斯珀", "role": "杂货商", "zone": "town", "x": 220, "y": 150,
+    "favorite_gifts": ["crop_ash_wheat", "crop_whisper_pumpkin"],
+    "buys_forbidden_at_night": true,
+    "companion": false,
+    "shop": ["seed_ash_wheat", "seed_moon_radish", "seed_blood_tomato", "seed_lantern_melon", "seed_frost_herb", "purification_salt", "food_ash_bread"]
+  },
+  "martina": {
+    "name": "修女玛蒂娜", "role": "转职圣堂", "zone": "town", "x": 288, "y": 96,
+    "favorite_gifts": ["food_exorcism_tea", "crop_moon_radish"],
+    "companion": true,
+    "shop": ["water_of_oblivion", "food_exorcism_tea"]
+  },
+  "victor": {
+    "name": "维克多医生", "role": "诊所", "zone": "town", "x": 120, "y": 176,
+    "favorite_gifts": ["potion_eldritch", "slime_gel"],
+    "companion": false,
+    "shop": ["potion_hp", "potion_eldritch"]
+  },
+  "tom": {
+    "name": "渔夫老汤", "role": "渔具店", "zone": "coast", "x": 140, "y": 160,
+    "favorite_gifts": ["fish_silver_carp", "fish_abyss_eel"],
+    "companion": false,
+    "shop": ["purification_salt"]
+  },
+  "irene": {
+    "name": "艾琳", "role": "图书管理员", "zone": "town", "x": 240, "y": 210,
+    "favorite_gifts": ["crop_whisper_pumpkin", "essence_void"],
+    "companion": false,
+    "shop": ["book_universal_heal", "book_universal_dash", "rune_split", "rune_ember"]
+  },
+  "noah": {
+    "name": "小诺亚", "role": "孤儿", "zone": "town", "x": 180, "y": 220,
+    "favorite_gifts": ["food_ash_bread", "raven_trinket"],
+    "companion": false,
+    "shop": []
+  },
+  "gray_traveler": {
+    "name": "灰袍旅人", "role": "流浪商人", "zone": "town", "x": 340, "y": 180,
+    "weekday_only": 4,
+    "favorite_gifts": ["essence_void"],
+    "companion": false,
+    "shop": ["seed_whisper_pumpkin", "seed_eye_berry", "gem_ruby", "gem_sapphire", "gem_jade"]
+  },
+  "hobbs": {
+    "name": "镇长霍布斯", "role": "镇长", "zone": "town", "x": 320, "y": 130,
+    "favorite_gifts": ["crop_lantern_melon", "milk"],
+    "companion": false,
+    "shop": []
+  }
+}

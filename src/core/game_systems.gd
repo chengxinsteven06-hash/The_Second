@@ -1,7 +1,12 @@
 extends Node
 
-## 全局核心系统注册入口：按顺序注册所有 pure-core 指令处理器。
+## 全局核心系统注册入口：按顺序注册所有 pure-core 指令处理器（使用 const preload 避免类缓存依赖）。
 class_name GameSystems
+
+const _InventorySystem = preload("res://src/core/inventory_system.gd")
+const _FarmSystem = preload("res://src/core/farm_system.gd")
+const _NpcSystem = preload("res://src/core/npc_system.gd")
+const _QuestSystem = preload("res://src/core/quest_system.gd")
 
 static var _registered: bool = false
 
@@ -10,5 +15,7 @@ static func register_all() -> void:
 	if _registered:
 		return
 	_registered = true
-	InventorySystem.register()
-	FarmSystem.register()
+	_InventorySystem.register()
+	_FarmSystem.register()
+	_NpcSystem.register()
+	_QuestSystem.register()

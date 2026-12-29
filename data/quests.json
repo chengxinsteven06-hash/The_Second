@@ -1,0 +1,56 @@
+{
+  "q_open_farm": {
+    "name": "传承之田", "type": "main", "giver": "edwin",
+    "goal": { "kind": "plant_count", "target": 1 },
+    "reward_gold": 120, "reward_items": { "purification_salt": 5 }
+  },
+  "q_comm_wheat": {
+    "name": "委托：灰麦补给", "type": "commission", "giver": "casper",
+    "goal": { "kind": "deliver_item", "item_id": "crop_ash_wheat", "qty": 2 },
+    "reward_gold": 180, "reward_items": { "food_ash_bread": 2 }
+  },
+  "q_seal_east": {
+    "name": "东方封印：迷雾森林", "type": "main", "giver": "edwin",
+    "goal": { "kind": "kill_boss", "monster_id": "boss_rot_mother" },
+    "reward_gold": 800, "reward_relic": "watcher_lantern"
+  },
+  "q_seal_south": {
+    "name": "南方封印：沉船海岸", "type": "main", "giver": "tom",
+    "goal": { "kind": "kill_boss", "monster_id": "boss_drowned_king" },
+    "reward_gold": 1200, "reward_relic": "drowned_bell"
+  },
+  "q_seal_west": {
+    "name": "西方封印：无名古迹", "type": "main", "giver": "irene",
+    "goal": { "kind": "kill_boss", "monster_id": "boss_thousand_scribe" },
+    "reward_gold": 1800, "reward_items": { "tome_thousand_eyes": 1 }
+  },
+  "q_seal_north": {
+    "name": "北方封印：霜骨矿脉", "type": "main", "giver": "leah",
+    "goal": { "kind": "kill_boss", "monster_id": "boss_frost_prophet" },
+    "reward_gold": 2500, "reward_items": { "sword_reforged_watcher": 1 }
+  },
+  "q_hidden_blood_pact": {
+    "name": "隐藏试炼：断剑血誓", "type": "hidden_trial", "hidden_class": "blood_pact_blade",
+    "goal": { "kind": "kill_elite", "qty": 1 }, "reward_gold": 500
+  },
+  "q_hidden_astral_hunter": {
+    "name": "隐藏试炼：坠星猎场", "type": "hidden_trial", "hidden_class": "astral_hunter",
+    "goal": { "kind": "kill_elite", "qty": 1 }, "reward_gold": 500
+  },
+  "q_hidden_forbidden_whisperer": {
+    "name": "隐藏试炼：禁忌低语", "type": "hidden_trial", "hidden_class": "forbidden_whisperer",
+    "goal": { "kind": "kill_elite", "qty": 1 }, "reward_gold": 500
+  },
+  "q_hidden_old_watcher": {
+    "name": "隐藏试炼：旧日灯火", "type": "hidden_trial", "hidden_class": "old_watcher",
+    "goal": { "kind": "survive_blood_moon", "qty": 1 }, "reward_gold": 500
+  },
+  "q_hidden_flesh_shaper": {
+    "name": "隐藏试炼：血肉重塑", "type": "hidden_trial", "hidden_class": "flesh_shaper",
+    "goal": { "kind": "craft_eldritch", "qty": 1 }, "reward_gold": 500
+  },
+  "q_hidden_faceless": {
+    "name": "隐藏试炼：无名试炼", "type": "hidden_trial", "hidden_class": "faceless",
+    "goal": { "kind": "abyss_depth", "qty": 30 }, "reward_gold": 1000
+  }
+}

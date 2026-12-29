@@ -48,6 +48,7 @@ func _run_all() -> void:
 	_test_m0_core()
 	_test_m1_world_and_clock()
 	_test_m2_farming_and_save()
+	_test_m3_npc_shop_quests()
 
 	print("TEST SUMMARY: passed=%d failed=%d" % [_passed, _failed])
 	if _failed > 0:
@@ -166,3 +167,47 @@ func _test_m2_farming_and_save() -> void:
 	ws.call("reset_world", 1)
 	_assert_true(bool(save_mgr.call("load_slot", "m2slot", test_dir)), "M2 load_slot ok")
 	_assert_eq(int(ws.call("get_gold", 1)), expected_gold, "M2 loaded gold matches saved gold")
+
+
+func _test_m3_npc_shop_quests() -> void:
+	var ws: Node = root.get_node("WorldState")
+	var net: Node = root.get_node("Net")
+	var clock: Node = root.get_node("GameClock")
+	var npc_cls: GDScript = load("res://src/core/npc_system.gd") as GDScript
+	var inv_cls: GDScript = load("res://src/core/inventory_system.gd") as GDScript
+	ws.call("reset_world", 303)
+
+	clock.call("set_day_number", 1)
+	_assert_true(not bool(npc_cls.call("is_npc_present", "gray_traveler")), "M3 gray traveler absent on Monday")
+	clock.call("set_day_number", 5)
+	_assert_true(bool(npc_cls.call("is_npc_present", "gray_traveler")), "M3 gray traveler present on Friday")
+
+	# 商店购买与售卖
+	var b: Dictionary = net.call("submit", {"type": "shop_buy", "npc_id": "casper", "item_id": "seed_ash_wheat", "qty": 2}) as Dictionary
+	_assert_true(bool(b.get("ok", false)), "M3 shop buy ok")
+	_assert_eq(int(inv_cls.call("count_item", 1, "seed_ash_wheat")), 2, "M3 bought 2 seeds")
+
+	# 送礼提升羁绊
+	net.call("submit", {"type": "add_item", "item_id": "food_exorcism_tea", "qty": 1})
+	var p: Dictionary = ws.call("get_player", 1) as Dictionary
+	var inv: Array = p.get("inventory", []) as Array
+	var tea_idx: int = -1
+	for i in range(inv.size()):
+		if str((inv[i] as Dictionary).get("item_id", "")) == "food_exorcism_tea":
+			tea_idx = i
+			break
+	var g: Dictionary = net.call("submit", {"type": "gift_npc", "npc_id": "edwin", "slot_index": tea_idx}) as Dictionary
+	_assert_true(bool(g.get("ok", false)), "M3 gift NPC ok")
+
+	# 对话分支条件
+	clock.call("set_time", 21, 0)
+	_assert_true(bool(npc_cls.call("check_dialogue_condition", 1, "is_night")), "M3 dialogue condition is_night true at 21:00")
+
+	# 委托接取 -> 交付 -> 奖励
+	var qa: Dictionary = net.call("submit", {"type": "accept_quest", "quest_id": "q_comm_wheat"}) as Dictionary
+	_assert_true(bool(qa.get("ok", false)), "M3 accept commission ok")
+	net.call("submit", {"type": "add_item", "item_id": "crop_ash_wheat", "qty": 2})
+	var gold_before: int = int(ws.call("get_gold", 1))
+	var qc: Dictionary = net.call("submit", {"type": "complete_quest", "quest_id": "q_comm_wheat"}) as Dictionary
+	_assert_true(bool(qc.get("ok", false)), "M3 complete commission ok")
+	_assert_eq(int(ws.call("get_gold", 1)), gold_before + 180, "M3 commission reward gold granted")

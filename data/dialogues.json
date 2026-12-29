@@ -1,0 +1,44 @@
+{
+  "edwin": {
+    "start": {
+      "text": "你祖父留下这把生锈的长剑，是希望你接过守夜人的灯。灰雾正在变浓。",
+      "options": [
+        { "label": "我要选择职业", "next": "class_hint" },
+        { "label": "关于第一座封印", "next": "seal_info" },
+        { "label": "告辞", "next": "" }
+      ]
+    },
+    "class_hint": {
+      "text": "剑士、游侠、秘术师、守护者、炼金师。选定之后，满 20 级可在转职圣堂进阶。",
+      "options": [ { "label": "明白了", "next": "" } ]
+    },
+    "seal_info": {
+      "text": "东方迷雾森林深处沉睡着第一座封印石。前三天你可以安心打理农场。",
+      "options": [ { "label": "我会小心的", "next": "" } ]
+    }
+  },
+  "casper": {
+    "start": {
+      "text": "需要种子还是净化盐？晚上别乱跑，灰雾里的东西可不好惹。",
+      "options": [
+        { "label": "打开商店", "action": "shop" },
+        { "label": "夜晚禁忌交易", "next": "black_market", "condition": "is_night" },
+        { "label": "告辞", "next": "" }
+      ]
+    },
+    "black_market": {
+      "text": "嘘……如果挖到了带诅咒的玩意儿，我可以高价收购。",
+      "options": [ { "label": "打开黑市", "action": "shop" } ]
+    }
+  },
+  "martina": {
+    "start": {
+      "text": "愿星光护佑你的神智。疲惫时可以在这里祈祷。",
+      "options": [
+        { "label": "祈祷恢复理智", "action": "pray" },
+        { "label": "前往转职圣堂", "action": "sanctum" },
+        { "label": "离开", "next": "" }
+      ]
+    }
+  }
+}

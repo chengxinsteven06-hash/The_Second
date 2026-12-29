@@ -53,6 +53,7 @@ func _run_all() -> void:
 	_test_m5_classes_and_hidden()
 	_test_m6_forge_relics_buildings_skills()
 	_test_m7_sanity_seals_blood_moon_endings()
+	_test_m8_polish_audio_settings()
 
 	print("TEST SUMMARY: passed=%d failed=%d" % [_passed, _failed])
 	if _failed > 0:
@@ -448,3 +449,36 @@ func _test_m7_sanity_seals_blood_moon_endings() -> void:
 	(ws.get("world_data") as Dictionary)["cult_favor"] = 60
 	var e3: Dictionary = net.call("submit", {"type": "trigger_ending", "ending_id": "embrace_awakening"}) as Dictionary
 	_assert_true(bool(e3.get("ok", false)) and bool((ws.get("world_data") as Dictionary).get("ng_plus_dream", false)), "M7 ending embrace_awakening unlocks dream NG+")
+
+
+func _test_m8_polish_audio_settings() -> void:
+	var settings: Node = root.get_node("Settings")
+	var audio: Node = root.get_node("AudioManager")
+	var pool_cls: GDScript = load("res://src/world/pool_manager.gd") as GDScript
+
+	# 省电模式开关与持久化
+	settings.call("set_power_saving", true)
+	_assert_eq(int(settings.call("get_effective_fps_cap")), 30, "M8 power-saving mode caps FPS to 30")
+	var spath: String = "user://test_settings_m8.json"
+	_assert_true(bool(settings.call("save_settings", spath)), "M8 save_settings ok")
+	settings.call("set_power_saving", false)
+	_assert_eq(int(settings.call("get_effective_fps_cap")), 60, "M8 disabling power-saving restores 60 FPS")
+	settings.call("load_settings", spath)
+	_assert_true(bool(settings.get("power_saving_mode")), "M8 load_settings restored power_saving_mode")
+	settings.call("set_power_saving", false)
+
+	# 区域音乐切换映射
+	_assert_true(str(audio.call("get_track_for_zone", "farm")).ends_with("theme_plain.ogg"), "M8 farm track is theme_plain")
+	_assert_true(str(audio.call("get_track_for_zone", "abyss")).ends_with("theme_dream.ogg"), "M8 abyss track is theme_dream")
+
+	# 对象池复用统计
+	var pool: Node = pool_cls.new() as Node
+	var n1: Node = pool.call("acquire", "dmg", func() -> Node: return Node.new()) as Node
+	pool.call("release", "dmg", n1)
+	var n2: Node = pool.call("acquire", "dmg", func() -> Node: return Node.new()) as Node
+	var pstats: Dictionary = pool.call("get_stats") as Dictionary
+	_assert_eq(int(pstats.get("created", 0)), 1, "M8 pool created 1 node")
+	_assert_eq(int(pstats.get("reused", 0)), 1, "M8 pool reused 1 node")
+	_assert_true(n1 == n2, "M8 pool returned same instance")
+	n1.free()
+	pool.free()

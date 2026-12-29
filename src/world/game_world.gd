@@ -280,6 +280,18 @@ func _handle_interact() -> void:
 	elif _current_zone == "town":
 		if pos.x < 3 * TILE_SIZE:
 			Net.submit(Commands.change_zone("farm", 0, 420.0, 144.0))
+		elif pos.distance_to(Vector2(10 * TILE_SIZE, 5 * TILE_SIZE)) < 48.0:
+			var cs: Node = _hud.get_node_or_null("ClassSanctumUI")
+			if cs != null:
+				cs.call("open_panel")
+		elif pos.distance_to(Vector2(18 * TILE_SIZE, 5 * TILE_SIZE)) < 48.0:
+			var cs2: Node = _hud.get_node_or_null("ClassSanctumUI")
+			if cs2 != null:
+				cs2.call("open_panel")
+		elif pos.distance_to(Vector2(25 * TILE_SIZE, 6 * TILE_SIZE)) < 46.0:
+			var fg: Node = _hud.get_node_or_null("ForgeUI")
+			if fg != null:
+				fg.call("open_panel")
 		elif pos.distance_to(Vector2(26 * TILE_SIZE, 14 * TILE_SIZE)) < 42.0:
 			Net.submit(Commands.change_zone("mine", 1, 160.0, 120.0))
 

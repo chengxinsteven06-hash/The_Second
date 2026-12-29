@@ -1,0 +1,122 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ui/settings_ui.gd" id="1_set"]
+
+[node name="SettingsUI" type="PanelContainer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -105.0
+offset_right = 125.0
+offset_bottom = 105.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_set")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Title" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "设置"
+horizontal_alignment = 1
+
+[node name="FpsRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBox/FpsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 8
+text = "帧率上限"
+
+[node name="FpsOpt" type="OptionButton" parent="VBox/FpsRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+
+[node name="ChkPowerSave" type="CheckBox" parent="VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "省电模式 (锁30帧 / 关特效光照)"
+
+[node name="ChkVsync" type="CheckBox" parent="VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "垂直同步"
+
+[node name="ChkFullscreen" type="CheckBox" parent="VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "全屏模式"
+
+[node name="ChkShake" type="CheckBox" parent="VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "减少画面震动"
+
+[node name="MasterRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBox/MasterRow"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "主音量"
+
+[node name="Slider" type="HSlider" parent="VBox/MasterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="MusicRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBox/MusicRow"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "音乐"
+
+[node name="Slider" type="HSlider" parent="VBox/MusicRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 0.65
+
+[node name="SfxRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBox/SfxRow"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "音效"
+
+[node name="Slider" type="HSlider" parent="VBox/SfxRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="BtnRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="BtnSave" type="Button" parent="VBox/BtnRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "保存应用"
+
+[node name="BtnClose" type="Button" parent="VBox/BtnRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "关闭"

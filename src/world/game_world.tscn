@@ -3,6 +3,12 @@
 [ext_resource type="Script" path="res://src/world/game_world.gd" id="1_gw"]
 [ext_resource type="Shader" path="res://assets/shaders/sanity_vignette.gdshader" id="2_san"]
 [ext_resource type="PackedScene" path="res://src/ui/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://src/ui/inventory_ui.tscn" id="4_inv"]
+[ext_resource type="PackedScene" path="res://src/ui/character_ui.tscn" id="5_char"]
+[ext_resource type="PackedScene" path="res://src/ui/map_ui.tscn" id="6_map"]
+[ext_resource type="PackedScene" path="res://src/ui/debug_console.tscn" id="7_dc"]
+[ext_resource type="PackedScene" path="res://src/ui/class_sanctum_ui.tscn" id="8_cs"]
+[ext_resource type="PackedScene" path="res://src/ui/forge_ui.tscn" id="9_fg"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sanity"]
 shader = ExtResource("2_san")
@@ -33,3 +39,15 @@ anchor_bottom = 1.0
 mouse_filter = 2
 
 [node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="InventoryUI" parent="HUD" instance=ExtResource("4_inv")]
+
+[node name="CharacterUI" parent="HUD" instance=ExtResource("5_char")]
+
+[node name="MapUI" parent="HUD" instance=ExtResource("6_map")]
+
+[node name="DebugConsole" parent="HUD" instance=ExtResource("7_dc")]
+
+[node name="ClassSanctumUI" parent="HUD" instance=ExtResource("8_cs")]
+
+[node name="ForgeUI" parent="HUD" instance=ExtResource("9_fg")]

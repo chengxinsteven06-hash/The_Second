@@ -7,6 +7,8 @@ const _InventorySystem = preload("res://src/core/inventory_system.gd")
 const _FarmSystem = preload("res://src/core/farm_system.gd")
 const _NpcSystem = preload("res://src/core/npc_system.gd")
 const _QuestSystem = preload("res://src/core/quest_system.gd")
+const _StatsSystem = preload("res://src/core/stats_system.gd")
+const _CombatSystem = preload("res://src/core/combat_system.gd")
 
 static var _registered: bool = false
 
@@ -19,3 +21,5 @@ static func register_all() -> void:
 	_FarmSystem.register()
 	_NpcSystem.register()
 	_QuestSystem.register()
+	_StatsSystem.register()
+	_CombatSystem.register()

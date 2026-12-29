@@ -1,0 +1,96 @@
+{
+  "swordsman": {
+    "name": "剑士", "tier": "base", "weapons": ["sword", "greatsword"],
+    "skills": ["thrust", "whirlwind", "sunder"],
+    "advance_to": ["sword_saint", "berserker"], "hidden": "blood_pact_blade",
+    "bonus": { "atk": 4, "def": 2, "max_hp": 25 }
+  },
+  "ranger": {
+    "name": "游侠", "tier": "base", "weapons": ["bow", "crossbow"],
+    "skills": ["pierce_arrow", "backstep_shot", "arrow_rain"],
+    "advance_to": ["sharpshooter", "beastmaster"], "hidden": "astral_hunter",
+    "bonus": { "atk": 3, "crit_rate": 0.06, "move_speed": 10.0 }
+  },
+  "arcanist": {
+    "name": "秘术师", "tier": "base", "weapons": ["staff", "tome"],
+    "skills": ["fireball", "frost_ring", "thunderstorm"],
+    "advance_to": ["elementalist", "chronomancer"], "hidden": "forbidden_whisperer",
+    "bonus": { "atk": 5, "max_mp": 40, "skill_dmg_mult": 0.1 }
+  },
+  "guardian": {
+    "name": "守护者", "tier": "base", "weapons": ["hammer", "shield"],
+    "skills": ["shield_bash", "holy_mend", "sanctuary"],
+    "advance_to": ["paladin", "iron_bulwark"], "hidden": "old_watcher",
+    "bonus": { "def": 6, "max_hp": 50, "sanity_resist": 0.1 }
+  },
+  "alchemist": {
+    "name": "炼金师", "tier": "base", "weapons": ["bomb", "gauntlet"],
+    "skills": ["acid_flask", "summon_golem", "chain_blast"],
+    "advance_to": ["demolitionist", "golem_master"], "hidden": "flesh_shaper",
+    "bonus": { "atk": 3, "luck": 6, "max_mp": 25 }
+  },
+  "sword_saint": { "name": "剑圣", "tier": "advanced", "base_class": "swordsman", "skills": ["thrust", "whirlwind", "sunder"], "bonus": { "atk": 12, "crit_rate": 0.15, "crit_dmg": 0.4 } },
+  "berserker": { "name": "狂战士", "tier": "advanced", "base_class": "swordsman", "skills": ["thrust", "whirlwind", "sunder"], "bonus": { "atk": 16, "lifesteal": 0.08, "max_hp": 40 } },
+  "sharpshooter": { "name": "神射手", "tier": "advanced", "base_class": "ranger", "skills": ["pierce_arrow", "backstep_shot", "arrow_rain"], "bonus": { "atk": 14, "crit_rate": 0.18 } },
+  "beastmaster": { "name": "驯兽师", "tier": "advanced", "base_class": "ranger", "skills": ["pierce_arrow", "backstep_shot", "arrow_rain"], "bonus": { "atk": 10, "max_hp": 35, "luck": 8 } },
+  "elementalist": { "name": "元素使", "tier": "advanced", "base_class": "arcanist", "skills": ["fireball", "frost_ring", "thunderstorm"], "bonus": { "atk": 14, "skill_dmg_mult": 0.3 } },
+  "chronomancer": { "name": "时空术士", "tier": "advanced", "base_class": "arcanist", "skills": ["fireball", "frost_ring", "thunderstorm"], "bonus": { "atk": 10, "max_mp": 50, "move_speed": 14.0 } },
+  "paladin": { "name": "圣骑士", "tier": "advanced", "base_class": "guardian", "skills": ["shield_bash", "holy_mend", "sanctuary"], "bonus": { "def": 12, "max_hp": 70, "sanity_resist": 0.2 } },
+  "iron_bulwark": { "name": "铁壁卫士", "tier": "advanced", "base_class": "guardian", "skills": ["shield_bash", "holy_mend", "sanctuary"], "bonus": { "def": 18, "max_hp": 90 } },
+  "demolitionist": { "name": "爆破专家", "tier": "advanced", "base_class": "alchemist", "skills": ["acid_flask", "summon_golem", "chain_blast"], "bonus": { "atk": 15, "skill_dmg_mult": 0.25 } },
+  "golem_master": { "name": "魔像大师", "tier": "advanced", "base_class": "alchemist", "skills": ["acid_flask", "summon_golem", "chain_blast"], "bonus": { "def": 10, "max_hp": 60, "luck": 10 } },
+  "blood_pact_blade": {
+    "name": "血契剑鬼", "tier": "hidden", "base_class": "swordsman",
+    "skills": ["blood_cleave", "crimson_vortex", "soul_rend"],
+    "trigger": { "event": "kill_elite", "condition": "hp_ratio_below:0.2" },
+    "base_chance": 0.015, "pity": 150,
+    "omen_text": "你掌心的剑柄正在微微发烫，仿佛渴望鲜血……",
+    "trial_quest": "q_hidden_blood_pact",
+    "bonus": { "atk": 22, "lifesteal": 0.16, "crit_dmg": 0.5 }
+  },
+  "astral_hunter": {
+    "name": "星界猎手", "tier": "hidden", "base_class": "ranger",
+    "skills": ["star_pierce", "lunar_vault", "meteor_volley"],
+    "trigger": { "event": "kill_monster", "condition": "clear_night_outdoors" },
+    "base_chance": 0.003, "pity": 500,
+    "omen_text": "遥远的星光似乎正追踪着你每一次拉弓……",
+    "trial_quest": "q_hidden_astral_hunter",
+    "bonus": { "atk": 20, "crit_rate": 0.22, "move_speed": 18.0 }
+  },
+  "forbidden_whisperer": {
+    "name": "禁典低语者", "tier": "hidden", "base_class": "arcanist",
+    "skills": ["abyss_tentacle", "mind_shatter", "elder_storm"],
+    "trigger": { "event": "cast_skill", "condition": "sanity_below:30" },
+    "base_chance": 0.005, "pity": 300,
+    "omen_text": "书页间似乎有无数细小的声音在呼唤你的名字……",
+    "trial_quest": "q_hidden_forbidden_whisperer",
+    "bonus": { "atk": 24, "skill_dmg_mult": 0.45, "max_mp": 80 }
+  },
+  "old_watcher": {
+    "name": "旧日守望者", "tier": "hidden", "base_class": "guardian",
+    "skills": ["seal_strike", "sanity_aegis", "monolith_summon"],
+    "trigger": { "event": "survive_blood_moon", "condition": "all_defenses_intact" },
+    "base_chance": 0.05, "pity": 30,
+    "omen_text": "你感到某种古老的灯火在你胸口重新点燃……",
+    "trial_quest": "q_hidden_old_watcher",
+    "bonus": { "def": 22, "max_hp": 110, "sanity_resist": 1.0 }
+  },
+  "flesh_shaper": {
+    "name": "血肉塑形师", "tier": "hidden", "base_class": "alchemist",
+    "skills": ["bile_burst", "morph_carapace", "chimera_surge"],
+    "trigger": { "event": "craft_eldritch_potion", "condition": "always" },
+    "base_chance": 0.01, "pity": 150,
+    "omen_text": "药瓶中的液体在脉动，宛如第二颗心脏……",
+    "trial_quest": "q_hidden_flesh_shaper",
+    "bonus": { "atk": 18, "max_hp": 95, "lifesteal": 0.1 }
+  },
+  "faceless": {
+    "name": "无貌者", "tier": "hidden", "base_class": "any",
+    "skills": ["mimic_skill", "void_step", "dream_eclipse"],
+    "trigger": { "event": "kill_monster", "condition": "abyss_depth_30" },
+    "base_chance": 0.0002, "pity": 5000,
+    "omen_text": "镜中倒影的五官正在模糊……某种东西在注视你。",
+    "trial_quest": "q_hidden_faceless",
+    "bonus": { "atk": 28, "def": 16, "crit_rate": 0.2, "luck": 20 }
+  }
+}

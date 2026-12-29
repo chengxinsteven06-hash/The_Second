@@ -1,0 +1,31 @@
+{
+  "rarities": {
+    "common": { "name": "普通", "color": "#cccccc", "affix_count": 0, "weight": 60.0 },
+    "uncommon": { "name": "精良", "color": "#55cc66", "affix_count": 1, "weight": 25.0 },
+    "rare": { "name": "稀有", "color": "#4499ff", "affix_count": 2, "weight": 10.0 },
+    "epic": { "name": "史诗", "color": "#aa55ff", "affix_count": 3, "weight": 4.0 },
+    "legendary": { "name": "传说", "color": "#ff9922", "affix_count": 4, "weight": 0.9 },
+    "forbidden": { "name": "禁忌", "color": "#cc2233", "affix_count": 4, "weight": 0.1 }
+  },
+  "prefixes": [
+    { "id": "sharp", "name": "锋利的", "stat": "atk", "base": 3 },
+    { "id": "swift", "name": "迅捷的", "stat": "atk_speed", "base": 0.06 },
+    { "id": "sturdy", "name": "坚固的", "stat": "def", "base": 2 },
+    { "id": "vampiric", "name": "吸血的", "stat": "lifesteal", "base": 0.02 },
+    { "id": "whispering", "name": "低语的", "stat": "skill_dmg_mult", "base": 0.08, "penalty_sanity_max": 5.0 }
+  ],
+  "suffixes": [
+    { "id": "wolf", "name": "之狼", "stat": "move_speed", "base": 4.0 },
+    { "id": "eagle", "name": "之鹰", "stat": "crit_rate", "base": 0.03 },
+    { "id": "watcher", "name": "之守夜人", "stat": "sanity_resist", "base": 0.05 },
+    { "id": "miner", "name": "之矿工", "stat": "mining_speed", "base": 0.1 },
+    { "id": "lucky", "name": "之幸运", "stat": "luck", "base": 3 }
+  ],
+  "sets": {
+    "mist_hunter": {
+      "name": "迷雾猎人套",
+      "bonus_2": { "move_speed": 10.0 },
+      "bonus_4": { "crit_rate": 0.12, "atk": 10 }
+    }
+  }
+}

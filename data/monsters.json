@@ -1,0 +1,17 @@
+{
+  "forest_wolf": { "name": "迷雾灰狼", "zone": "forest", "hp": 32, "atk": 8, "def": 2, "xp": 18, "gold": 12 },
+  "mine_slime": { "name": "暗影史莱姆", "zone": "mine", "hp": 26, "atk": 6, "def": 1, "xp": 15, "gold": 10 },
+  "mine_bat": { "name": "矿坑夜蝠", "zone": "mine", "hp": 20, "atk": 7, "def": 0, "xp": 16, "gold": 11 },
+  "mine_goblin": { "name": "掘墓地精", "zone": "mine", "hp": 42, "atk": 11, "def": 3, "xp": 26, "gold": 18 },
+  "mine_golem": { "name": "石壳魔像", "zone": "mine", "hp": 68, "atk": 14, "def": 6, "xp": 38, "gold": 25 },
+  "mine_gazer": { "name": "凝视之眼", "zone": "mine", "hp": 48, "atk": 12, "def": 2, "xp": 35, "gold": 24, "elite": true, "affixes": ["gazing"] },
+  "coast_drowned": { "name": "溺亡水手", "zone": "coast", "hp": 72, "atk": 16, "def": 5, "xp": 48, "gold": 32 },
+  "ruins_hound": { "name": "古迹猎犬", "zone": "ruins", "hp": 96, "atk": 22, "def": 7, "xp": 65, "gold": 44 },
+  "frost_wraith": { "name": "霜骨怨灵", "zone": "frost", "hp": 140, "atk": 28, "def": 10, "xp": 90, "gold": 62 },
+  "abyss_spawn": { "name": "梦渊眷族", "zone": "abyss", "hp": 210, "atk": 38, "def": 14, "xp": 140, "gold": 100, "sanity_hit": 5.0 },
+  "boss_rot_mother": { "name": "腐根树母", "zone": "forest", "hp": 320, "atk": 20, "def": 6, "xp": 200, "gold": 250, "boss": true, "seal_id": "east_forest" },
+  "boss_drowned_king": { "name": "溺亡者之王", "zone": "coast", "hp": 540, "atk": 28, "def": 9, "xp": 360, "gold": 420, "boss": true, "seal_id": "south_coast" },
+  "boss_thousand_scribe": { "name": "千眼司书", "zone": "ruins", "hp": 780, "atk": 36, "def": 12, "xp": 540, "gold": 650, "boss": true, "seal_id": "west_ruins", "sanity_hit": 6.0 },
+  "boss_frost_prophet": { "name": "冰封先知", "zone": "frost", "hp": 1100, "atk": 44, "def": 16, "xp": 780, "gold": 900, "boss": true, "seal_id": "north_frost" },
+  "boss_ygsath_avatar": { "name": "梦渊之主·伊格萨斯（化身）", "zone": "abyss", "hp": 2200, "atk": 58, "def": 22, "xp": 1500, "gold": 2000, "boss": true, "sanity_hit": 10.0 }
+}

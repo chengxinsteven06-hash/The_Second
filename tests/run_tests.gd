@@ -49,6 +49,7 @@ func _run_all() -> void:
 	_test_m1_world_and_clock()
 	_test_m2_farming_and_save()
 	_test_m3_npc_shop_quests()
+	_test_m4_combat_mine_loot()
 
 	print("TEST SUMMARY: passed=%d failed=%d" % [_passed, _failed])
 	if _failed > 0:
@@ -211,3 +212,51 @@ func _test_m3_npc_shop_quests() -> void:
 	var qc: Dictionary = net.call("submit", {"type": "complete_quest", "quest_id": "q_comm_wheat"}) as Dictionary
 	_assert_true(bool(qc.get("ok", false)), "M3 complete commission ok")
 	_assert_eq(int(ws.call("get_gold", 1)), gold_before + 180, "M3 commission reward gold granted")
+
+
+func _test_m4_combat_mine_loot() -> void:
+	var ws: Node = root.get_node("WorldState")
+	var net: Node = root.get_node("Net")
+	var dg_cls: GDScript = load("res://src/core/dungeon_generator.gd") as GDScript
+	var loot_cls: GDScript = load("res://src/core/loot_system.gd") as GDScript
+	var stats_cls: GDScript = load("res://src/core/stats_system.gd") as GDScript
+	ws.call("reset_world", 404)
+
+	# 种子确定性矿洞 1-10 层生成 + 电梯解锁
+	var f1a: Dictionary = dg_cls.call("generate_floor", "mine", 5) as Dictionary
+	var f1b: Dictionary = dg_cls.call("generate_floor", "mine", 5) as Dictionary
+	_assert_eq(int(f1a.get("seed", 0)), int(f1b.get("seed", -1)), "M4 dungeon floor generation deterministic")
+	_assert_true(bool(f1a.get("has_elevator", false)), "M4 floor 5 has elevator")
+
+	var enter_res: Dictionary = net.call("submit", {"type": "enter_dungeon_floor", "zone_id": "mine", "floor": 10}) as Dictionary
+	_assert_true(bool(enter_res.get("ok", false)), "M4 enter mine floor 10 ok")
+	var elevs: Array = ((ws.get("world_data") as Dictionary).get("unlocked_elevators", {}) as Dictionary).get("mine", []) as Array
+	_assert_true(elevs.has(10), "M4 floor 10 elevator unlocked")
+
+	# 装备词缀与数值重算
+	var base_atk: float = float(((ws.call("get_player", 1) as Dictionary).get("stats", {}) as Dictionary).get("atk", 0.0))
+	var sword: Dictionary = loot_cls.call("generate_gear", "sword_reforged_watcher", 3, false, 10.0) as Dictionary
+	net.call("submit", {"type": "add_item", "item_id": "sword_reforged_watcher", "qty": 1, "extra": sword})
+	var eq_res: Dictionary = net.call("submit", {"type": "equip_item", "slot_index": 0, "equip_slot": "main_hand"}) as Dictionary
+	_assert_true(bool(eq_res.get("ok", false)), "M4 equip legendary sword ok")
+	var new_atk: float = float(((ws.call("get_player", 1) as Dictionary).get("stats", {}) as Dictionary).get("atk", 0.0))
+	_assert_true(new_atk > base_atk + 30.0, "M4 equipping sword recalculates ATK upward")
+
+	# 战斗攻击击杀怪物
+	var p: Dictionary = ws.call("get_player", 1) as Dictionary
+	var eid: int = int(ws.call("spawn_entity", {
+		"kind": "monster", "monster_id": "mine_slime", "zone_id": "mine", "floor": 10,
+		"x": float(p.get("x", 0.0)) + 20.0, "y": float(p.get("y", 0.0)), "hp": 10, "max_hp": 10, "def": 0
+	}))
+	var atk_res: Dictionary = net.call("submit", {"type": "attack", "dir_x": 1.0, "dir_y": 0.0}) as Dictionary
+	_assert_true(int(atk_res.get("hits", 0)) >= 1, "M4 attack hits nearby monster")
+	_assert_true(not (ws.get("entities") as Dictionary).has(eid), "M4 monster removed after lethal hit")
+
+	# 死亡掉落地下城物品 & 捡回
+	net.call("submit", {"type": "add_item", "item_id": "ore_iron", "qty": 3})
+	var dmg_res: Dictionary = net.call("submit", {"type": "player_take_damage", "amount": 9999.0}) as Dictionary
+	_assert_true(bool(dmg_res.get("died", false)), "M4 lethal damage triggers death respawn")
+	_assert_eq(str(p.get("zone_id", "")), "town", "M4 player respawned at town clinic")
+	var rec_res: Dictionary = net.call("submit", {"type": "recover_dungeon_drop", "zone_id": "mine", "floor": 10}) as Dictionary
+	_assert_true(bool(rec_res.get("ok", false)), "M4 dungeon drop recovered")
+	stats_cls.call("recalc", 1)

@@ -1,6 +1,6 @@
 extends PanelContainer
 
-## 设置菜单：帧率(30/60/不限)、省电模式、垂直同步、全屏、音量、减少震动、色盲辅助、语言。
+## 设置菜单：帧率（最低 120 FPS，最高不限）、省电模式、垂直同步、全屏、音量、减少震动。
 
 @onready var _fps_opt: OptionButton = $VBox/FpsRow/FpsOpt
 @onready var _chk_power: CheckBox = $VBox/ChkPowerSave
@@ -16,20 +16,30 @@ extends PanelContainer
 
 func _ready() -> void:
 	_fps_opt.clear()
-	_fps_opt.add_item("30 FPS", 30)
-	_fps_opt.add_item("60 FPS", 60)
-	_fps_opt.add_item("不限", 0)
+	_fps_opt.add_item("120 FPS (最低)", 120)
+	_fps_opt.add_item("144 FPS", 144)
+	_fps_opt.add_item("240 FPS", 240)
+	_fps_opt.add_item("不限帧率", 0)
 	_load_from_settings()
 	_btn_save.pressed.connect(_on_save)
 	_btn_close.pressed.connect(func() -> void: visible = false)
 
 
+func open_panel() -> void:
+	_load_from_settings()
+	visible = true
+
+
 func _load_from_settings() -> void:
-	var idx: int = 1
-	if Settings.target_fps == 30:
-		idx = 0
-	elif Settings.target_fps == 0:
+	var idx: int = 0
+	if Settings.target_fps == 0:
+		idx = 3
+	elif Settings.target_fps >= 240:
 		idx = 2
+	elif Settings.target_fps >= 144:
+		idx = 1
+	else:
+		idx = 0
 	_fps_opt.select(idx)
 	_chk_power.button_pressed = Settings.power_saving_mode
 	_chk_vsync.button_pressed = Settings.vsync_enabled
@@ -41,7 +51,8 @@ func _load_from_settings() -> void:
 
 
 func _on_save() -> void:
-	Settings.target_fps = int(_fps_opt.get_selected_id())
+	var chosen_fps: int = int(_fps_opt.get_selected_id())
+	Settings.target_fps = 0 if chosen_fps <= 0 else maxi(Settings.MIN_FPS, chosen_fps)
 	Settings.power_saving_mode = _chk_power.button_pressed
 	Settings.vsync_enabled = _chk_vsync.button_pressed
 	Settings.fullscreen = _chk_full.button_pressed

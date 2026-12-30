@@ -70,11 +70,11 @@ func _test_m0_core() -> void:
 	var save_mgr: Node = root.get_node("SaveManager")
 
 	ws.call("reset_world", 12345)
-	_assert_eq(int(settings.call("get_effective_fps_cap")), 60, "M0 default FPS cap is 60")
+	_assert_eq(int(settings.call("get_effective_fps_cap")), 120, "M0 default FPS cap is 120")
 	settings.call("_notification", Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
-	_assert_eq(int(settings.call("get_effective_fps_cap")), 10, "M0 unfocused FPS drops to 10")
+	_assert_eq(int(settings.call("get_effective_fps_cap")), 30, "M0 unfocused FPS drops to 30")
 	settings.call("_notification", Node.NOTIFICATION_APPLICATION_FOCUS_IN)
-	_assert_eq(int(settings.call("get_effective_fps_cap")), 60, "M0 refocused FPS restores to 60")
+	_assert_eq(int(settings.call("get_effective_fps_cap")), 120, "M0 refocused FPS restores to 120")
 
 	_assert_true(bool(clock.call("is_soft_landing")), "M0 Day 1 is soft landing")
 	var r1: float = float(rng.call("derive_rng", &"test", "salt1").randf())
@@ -456,15 +456,17 @@ func _test_m8_polish_audio_settings() -> void:
 	var audio: Node = root.get_node("AudioManager")
 	var pool_cls: GDScript = load("res://src/world/pool_manager.gd") as GDScript
 
-	# 省电模式开关与持久化
+	# 省电模式与 120~不限帧率持久化
 	settings.call("set_power_saving", true)
-	_assert_eq(int(settings.call("get_effective_fps_cap")), 30, "M8 power-saving mode caps FPS to 30")
+	_assert_eq(int(settings.call("get_effective_fps_cap")), 120, "M8 power-saving mode keeps minimum 120 FPS")
 	var spath: String = "user://test_settings_m8.json"
 	_assert_true(bool(settings.call("save_settings", spath)), "M8 save_settings ok")
 	settings.call("set_power_saving", false)
-	_assert_eq(int(settings.call("get_effective_fps_cap")), 60, "M8 disabling power-saving restores 60 FPS")
+	settings.set("target_fps", 0)
+	_assert_eq(int(settings.call("get_effective_fps_cap")), 0, "M8 unlimited FPS returns 0")
 	settings.call("load_settings", spath)
 	_assert_true(bool(settings.get("power_saving_mode")), "M8 load_settings restored power_saving_mode")
+	settings.set("target_fps", 120)
 	settings.call("set_power_saving", false)
 
 	# 区域音乐切换映射

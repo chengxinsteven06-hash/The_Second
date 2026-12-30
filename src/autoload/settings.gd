@@ -3,13 +3,14 @@ extends Node
 ## 设置管理：帧率上限、失焦降帧、省电模式、音量、缩放、震动与语言。
 
 const SETTINGS_PATH: String = "user://settings.json"
-const UNFOCUSED_FPS: int = 10
+const MIN_FPS: int = 120
+const UNFOCUSED_FPS: int = 30
 
-var target_fps: int = 60
+var target_fps: int = 120
 var power_saving_mode: bool = false
-var vsync_enabled: bool = true
+var vsync_enabled: bool = false
 var fullscreen: bool = false
-var window_scale: int = 3
+var window_scale: int = 2
 var master_volume: float = 0.8
 var music_volume: float = 0.65
 var sfx_volume: float = 0.8
@@ -46,7 +47,8 @@ func load_settings(path: String = SETTINGS_PATH) -> void:
 	if typeof(parsed) != TYPE_DICTIONARY:
 		return
 	var d: Dictionary = parsed as Dictionary
-	target_fps = int(d.get("target_fps", target_fps))
+	var loaded_fps: int = int(d.get("target_fps", target_fps))
+	target_fps = 0 if loaded_fps <= 0 else maxi(MIN_FPS, loaded_fps)
 	power_saving_mode = bool(d.get("power_saving_mode", power_saving_mode))
 	vsync_enabled = bool(d.get("vsync_enabled", vsync_enabled))
 	fullscreen = bool(d.get("fullscreen", fullscreen))
@@ -94,7 +96,7 @@ func apply_settings() -> void:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 		else:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-			DisplayServer.window_set_size(Vector2i(480 * window_scale, 270 * window_scale))
+			DisplayServer.window_set_size(Vector2i(640 * window_scale, 360 * window_scale))
 	_apply_bus_volume(&"Master", master_volume)
 	_apply_bus_volume(&"Music", music_volume)
 	_apply_bus_volume(&"SFX", sfx_volume)
@@ -114,8 +116,10 @@ func get_effective_fps_cap() -> int:
 	if not _is_focused:
 		return UNFOCUSED_FPS
 	if power_saving_mode:
-		return 30
-	return target_fps
+		return MIN_FPS
+	if target_fps <= 0:
+		return 0
+	return maxi(MIN_FPS, target_fps)
 
 
 func _apply_fps_cap() -> void:

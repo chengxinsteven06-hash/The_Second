@@ -22,7 +22,6 @@ theme_override_constants/separation = 4
 
 [node name="Title" type="Label" parent="VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 10
 text = "联机合作 (LAN / 2-4人)"
 horizontal_alignment = 1
 
@@ -32,13 +31,11 @@ layout_mode = 2
 [node name="Label" type="Label" parent="VBox/IpRow"]
 custom_minimum_size = Vector2(45, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
 text = "主机IP"
 
 [node name="IpInput" type="LineEdit" parent="VBox/IpRow"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 8
 text = "127.0.0.1"
 
 [node name="PortRow" type="HBoxContainer" parent="VBox"]
@@ -47,24 +44,20 @@ layout_mode = 2
 [node name="Label" type="Label" parent="VBox/PortRow"]
 custom_minimum_size = Vector2(45, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
 text = "端口"
 
 [node name="PortInput" type="LineEdit" parent="VBox/PortRow"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 8
 text = "24567"
 
 [node name="ChkSharedGold" type="CheckBox" parent="VBox"]
 layout_mode = 2
 button_pressed = true
-theme_override_font_sizes/font_size = 8
 text = "共享金币池"
 
 [node name="StatusLabel" type="Label" parent="VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
 text = "状态: 单机模式"
 horizontal_alignment = 1
 
@@ -74,20 +67,16 @@ alignment = 1
 
 [node name="BtnHost" type="Button" parent="VBox/BtnRow"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
 text = "创建主机"
 
 [node name="BtnJoin" type="Button" parent="VBox/BtnRow"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
 text = "加入主机"
 
 [node name="BtnDisconnect" type="Button" parent="VBox/BtnRow"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
 text = "断开"
 
 [node name="BtnClose" type="Button" parent="VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
 text = "关闭"

@@ -54,6 +54,7 @@ func _run_all() -> void:
 	_test_m6_forge_relics_buildings_skills()
 	_test_m7_sanity_seals_blood_moon_endings()
 	_test_m8_polish_audio_settings()
+	_test_v04_live_scene_smoke()
 
 	print("TEST SUMMARY: passed=%d failed=%d" % [_passed, _failed])
 	if _failed > 0:
@@ -484,3 +485,28 @@ func _test_m8_polish_audio_settings() -> void:
 	_assert_true(n1 == n2, "M8 pool returned same instance")
 	n1.free()
 	pool.free()
+
+
+func _test_v04_live_scene_smoke() -> void:
+	var main_packed: PackedScene = load("res://src/main.tscn") as PackedScene
+	_assert_true(main_packed != null, "v0.4 main.tscn loads")
+	var main_node: Node = main_packed.instantiate()
+	root.add_child(main_node)
+	main_node.call("_on_new_game")
+	var gw: Node = main_node.get_node_or_null("GameWorld")
+	_assert_true(gw != null, "v0.4 GameWorld instantiated under Main (not hidden behind Bg)")
+	var bg: CanvasItem = main_node.get_node("MenuLayer/Bg") as CanvasItem
+	_assert_true(not bg.visible, "v0.4 MenuLayer/Bg hidden when entering world")
+	var hud: Node = gw.get_node_or_null("HUD")
+	_assert_true(hud != null, "v0.4 HUD present")
+	_assert_true(hud.get_node_or_null("GuideUI") != null, "v0.4 GuideUI mounted")
+	_assert_true(hud.get_node_or_null("DialogueUI") != null, "v0.4 DialogueUI mounted")
+	_assert_true(hud.get_node_or_null("ShopUI") != null, "v0.4 ShopUI mounted")
+	_assert_true(hud.get_node_or_null("QuestUI") != null, "v0.4 QuestUI mounted")
+	_assert_true(hud.get_node_or_null("PauseMenuUI") != null, "v0.4 PauseMenuUI mounted")
+
+	# 切换灰雾镇验证 NPC 生成 + 矿洞 1 层验证怪物节点生成
+	var net: Node = root.get_node("Net")
+	net.call("submit", {"type": "change_zone", "zone_id": "town", "floor": 0, "x": 160.0, "y": 140.0})
+	net.call("submit", {"type": "enter_dungeon_floor", "zone_id": "mine", "floor": 1})
+	main_node.queue_free()

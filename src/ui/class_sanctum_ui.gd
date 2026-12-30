@@ -54,6 +54,5 @@ func refresh() -> void:
 func _add_btn(label_txt: String, cb: Callable) -> void:
 	var btn: Button = Button.new()
 	btn.text = label_txt
-	btn.add_theme_font_size_override("font_size", 9)
 	btn.pressed.connect(cb)
 	_buttons_box.add_child(btn)

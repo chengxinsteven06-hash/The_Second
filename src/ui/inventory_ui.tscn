@@ -23,14 +23,12 @@ theme_override_constants/separation = 4
 
 [node name="Title" type="Label" parent="VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 10
 text = "背包 (Tab/I)"
 horizontal_alignment = 1
 
 [node name="List" type="RichTextLabel" parent="VBox"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_font_sizes/normal_font_size = 9
 
 [node name="BtnRow" type="HBoxContainer" parent="VBox"]
 layout_mode = 2
@@ -38,15 +36,12 @@ alignment = 1
 
 [node name="BtnEquip" type="Button" parent="VBox/BtnRow"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
 text = "装备首格"
 
 [node name="BtnShip" type="Button" parent="VBox/BtnRow"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
 text = "出售首格"
 
 [node name="BtnClose" type="Button" parent="VBox/BtnRow"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
 text = "关闭"

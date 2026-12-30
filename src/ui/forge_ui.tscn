@@ -23,31 +23,25 @@ theme_override_constants/separation = 4
 
 [node name="Title" type="Label" parent="VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 10
 text = "铁匠锻造"
 horizontal_alignment = 1
 
 [node name="Status" type="Label" parent="VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
 autowrap_mode = 2
 
 [node name="BtnEnhance" type="Button" parent="VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
 text = "强化主手 (+1)"
 
 [node name="BtnReforge" type="Button" parent="VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
 text = "重铸词缀"
 
 [node name="BtnEnchant" type="Button" parent="VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
 text = "异种附魔 (低语南瓜)"
 
 [node name="BtnClose" type="Button" parent="VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
 text = "关闭"

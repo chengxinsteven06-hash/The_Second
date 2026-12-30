@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://src/world/game_world.gd" id="1_gw"]
 [ext_resource type="Shader" path="res://assets/shaders/sanity_vignette.gdshader" id="2_san"]
@@ -12,6 +12,9 @@
 [ext_resource type="PackedScene" path="res://src/ui/guide_ui.tscn" id="10_gd"]
 [ext_resource type="PackedScene" path="res://src/ui/pause_menu_ui.tscn" id="11_pm"]
 [ext_resource type="PackedScene" path="res://src/ui/settings_ui.tscn" id="12_set"]
+[ext_resource type="PackedScene" path="res://src/ui/dialogue_ui.tscn" id="13_dlg"]
+[ext_resource type="PackedScene" path="res://src/ui/shop_ui.tscn" id="14_sh"]
+[ext_resource type="PackedScene" path="res://src/ui/quest_ui.tscn" id="15_q"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sanity"]
 shader = ExtResource("2_san")
@@ -68,3 +71,9 @@ mouse_filter = 2
 
 [node name="SettingsUI" parent="HUD" instance=ExtResource("12_set")]
 visible = false
+
+[node name="DialogueUI" parent="HUD" instance=ExtResource("13_dlg")]
+
+[node name="ShopUI" parent="HUD" instance=ExtResource("14_sh")]
+
+[node name="QuestUI" parent="HUD" instance=ExtResource("15_q")]
